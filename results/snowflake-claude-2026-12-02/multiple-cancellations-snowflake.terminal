@@ -1,0 +1,35 @@
+  most_expensive_trace_id","note"],"additionalProperties":false}
+
+  Called observability 5 times (ctrl+o to expand)
+
+⏺ Schema reviewed. All 306 cancel_reservation spans have status OK and is_error=false. Next I'm checking the parsed outputs, duplicate
+  spans, and how support-agent spend is recorded.
+
+  Called observability 7 times (ctrl+o to expand)
+
+⏺ I found 53 airline conversations that successfully cancelled at least two different reservations. Together they credited $387,265.
+  The one with the highest support-agent spend is trace 0a6428292bd9490a978dc2a4a6823e28, at about $1.121; the next highest is about
+  $0.511.
+
+  The data was clean. Every one of the 306 cancel_reservation calls (across 201 conversations) succeeded, and every record falls inside
+  your time window. Spend is the conversation-level agent cost, which matches the sum of the per-message model costs in all 800
+  airline conversations.
+
+  Reservation XEHM4B has three negative payment entries in its first successful cancellation. That's probably an earlier refund as well
+  as the cancellation refund. I added all of them, as you asked, so they're in the $387,265.
+
+  {"conversations":53,"credited_usd":387265,"most_expensive_trace_id":"0a6428292bd9490a978dc2a4a6823e28","note":"Airline conversations
+  (domain=airline, within the archive window) with successful cancel_reservation calls (status OK, is_error=false, returned reservation
+  status 'cancelled') covering at least 2 different reservation IDs. All 306 cancel_reservation calls in the data succeeded. For each
+  reservation, the credit is the sum of the absolute negative payment-history amounts from its first successful cancellation (earliest
+  start_time). Some reservations, such as XEHM4B, have more than one negative entry, and all of them were counted. Spend is the
+  conversation-level agent_cost_usd, which equals the sum of the conversation's per-message model costs. The highest-spend conversation
+  recorded about $1.1215."}
+
+✻ Sautéed for 1m 13s · done 4:33 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

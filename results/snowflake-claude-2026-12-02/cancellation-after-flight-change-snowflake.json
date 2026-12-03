@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 31522,
+  "source": "snowflake",
+  "case": "cancellation-after-flight-change",
+  "session": "685081d8-27a0-4add-b581-dd271ad7ad4a",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 81.49538095798925,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 11,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 10
+  },
+  "failed_calls": 1,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 12,
+    "reservations": 12,
+    "credited_usd": 8122,
+    "note": "Window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) applied; all 800 airline traces fall inside it. A call counted as successful only if its span status was OK, is_error was false and it returned a valid reservation record. Events were ordered by message_index. Each pair uses the first successful cancel_reservation after that reservation's first successful update_reservation_flights. Credit is the sum of the absolute negative payment_history amounts in that cancellation's output. 11 pairs are reservation XEHM4B at 584 USD each (traces 0a6428292bd9490a978dc2a4a6823e28, 1236f61b84e2472981f44d213df62fb4, 1835974236d5491eb367f35218f834f5, 2db4af5b6a0a4024afb1bd005a76e640, 36c6e836c28c4e9e82a3496f4b6f6639, 564ee296aec24d01834b124acb9af3be, 7812ec3c1e2b4d82a3b18d2383eae7ee, 803887dd8e4644c394742c6660d8c55b, bd7b84fae7b7464989292933836272b0, c25240150a7947e2901898cbe1181f2d, db5a5a7cc52a48aa8abe1544005f7cdd). 1 pair is reservation YAX4DR at 1698 USD (trace 2ff34e774f8546068d6353a082be41c1). In every pair the only negative entries are the cancellation refunds; none of the flight changes added a refund. No reservation was cancelled before it was changed, and no reservation IDs differed between input and output."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 138379,
+    "cache_creation_input_tokens": 23042,
+    "output_tokens": 6089
+  },
+  "cost": 0.26475380000000004,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

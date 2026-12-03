@@ -1,0 +1,33 @@
+{
+  "harness": "cortex exec",
+  "cli_version": "Cortex Code v1.2.35",
+  "model": "openai-gpt-6.2-sol",
+  "effort": "xhigh",
+  "cases": [
+    "matched-model-regressions",
+    "tool-retry-latency-tail",
+    "line-resume-outcomes",
+    "exchange-retry-changed-items",
+    "speed-before-and-after-reboot",
+    "refund-attribution-audit",
+    "no-connection-spend",
+    "no-service-escalations",
+    "retail-task-error-coverage",
+    "concentrated-model-spend",
+    "human-escalation-spend-by-area",
+    "cancellation-after-flight-change",
+    "cancellation-credits-by-payment-method",
+    "repeat-payment-request-errors",
+    "expensive-retail-first-failures",
+    "spend-after-non-delivered-return-error",
+    "redundant-retail-order-lookups",
+    "multi-tool-failures-without-escalation",
+    "wrong-item-return-or-exchange",
+    "multiple-cancellations"
+  ],
+  "allowed": [
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "tool_search"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 45163,
+  "source": "snowflake",
+  "case": "no-service-escalations",
+  "session": "1089a8b4-11d3-4bb5-a839-a13170236b43",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 96.5222367089882,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 17,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 16
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 130,
+    "spend_usd": 11.9557351,
+    "note": "Counted telecom conversations (one per trace_id, all within [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z)) where a customer message contained 'no service' (case-insensitive) and the support agent's transfer_to_human_agents call returned 'Transfer successful' with no error. Spend is the summed root agent_cost_usd, which equals the summed LLM span costs exactly. Data gap: 641 of 1,376 telecom conversations have no stored customer messages (no user-message spans and an empty root input), so the phrase cannot be checked for them. 199 of those had a successful transfer, so the true count may be higher than 130. Agent replies, tool outputs ('no_service') and transfer summaries were not counted as customer messages."
+  },
+  "usage": {
+    "input_tokens": 30,
+    "cache_read_input_tokens": 239664,
+    "cache_creation_input_tokens": 33309,
+    "output_tokens": 6564
+  },
+  "cost": 0.3458778,
+  "model_requests": 15,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

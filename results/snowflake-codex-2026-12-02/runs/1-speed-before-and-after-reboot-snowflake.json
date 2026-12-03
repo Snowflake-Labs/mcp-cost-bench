@@ -1,0 +1,106 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "speed-before-and-after-reboot",
+  "codexSessionId": "01a238b0-5c21-78f1-ab16-0356b0e5c892",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 6,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow much did measured telecom speed change across the support agent\u2019s first successful device reboot? For each conversation with a measured test on both sides, pair the last measured speed before that reboot with the first measured speed after it. Count only measurements in Mbps from successful tool calls by the support agent. Give the exact number of paired conversations, the median change in Mbps, and the trace with the smallest change and its before and after speeds. Break ties by choosing the highest recorded support-agent spend.",
+  "answer": {
+    "conversations": 3,
+    "median_change_mbps": 220,
+    "weakest": {
+      "trace_id": "ac13c0ef05ae4457a340ca559c36b728",
+      "before_mbps": 0.01,
+      "after_mbps": 27.5
+    },
+    "note": ""
+  },
+  "final": "{\n  \"conversations\": 3,\n  \"median_change_mbps\": 220,\n  \"weakest\": {\n    \"trace_id\": \"ac13c0ef05ae4457a340ca559c36b728\",\n    \"before_mbps\": 0.01,\n    \"after_mbps\": 27.5\n  },\n  \"note\": \"\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.1048214,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:36:51.500939+00:00",
+  "seconds": 45.47506058300496,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 12,
+  "mcpResponseBytes": 34945,
+  "usage": {
+    "input_tokens": 110284,
+    "cached_input_tokens": 87684,
+    "cache_write_input_tokens": 22586,
+    "output_tokens": 3956,
+    "reasoning_output_tokens": 613
+  },
+  "modelRequests": 7,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

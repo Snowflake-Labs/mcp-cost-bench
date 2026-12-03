@@ -1,0 +1,35 @@
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.874407
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 1517.191,
+      "spend_usd": 10.660619
+    },
+    "note": "Telecom conversations (root domain=telecom) within [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z); all spans fall
+  inside the window. A failed support-agent tool call is a TOOL span with requestor=assistant and output.is_error=true; status=ERROR
+  agrees in every case. The first failure is the lowest message_index. 'Later succeeded' means a later assistant call of the same tool
+  name with is_error=false. 81 conversations qualify: 28 later_success, 53 no_later_success. 10 of the 53 are agent calls to customer
+  device tools that returned 'Tool not found'; the customer later ran those tools successfully, but they are not counted as
+  support-agent successes. Counting them would give 38 later_success and 43 no_later_success. Spend is the sum of root
+  attributes.agent_cost_usd, which equals the sum of LLM-span cost_usd for every trace. Duration is the full trace length, from
+  earliest span start to latest span end, and p95 is nearest-rank (ceil(0.95*n)-th smallest: rank 27 of 28, rank 51 of 53). In 6
+  no_later_success traces, child spans continue past the conversation span's end time, by up to about 42 minutes. Using the
+  conversation span's own start and end instead, the no_later_success p95 is 812.698 s (same trace, d4ba94b722214069bf55687ff4841341);
+  later_success is unchanged at 211.267 s."
+  }
+
+  - Duration: I used the full trace length because the conversation span stops before the trace's later messages. The two methods pick
+    the same p95 trace and differ only in how long it ran. That trace's later messages were logged about 704 s after its conversation
+    span closed.
+  - Cohort split: I didn't count the customer's own successful runs of device tools. The agent's first failure there was "Tool not
+    found," so the agent's tool never worked. The alternative counts are in the note.
+
+✻ Cooked for 2m 16s · done 4:11 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

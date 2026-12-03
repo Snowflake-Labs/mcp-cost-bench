@@ -1,0 +1,82 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "redundant-retail-order-lookups",
+  "codexSessionId": "01a238b7-36fc-7881-a16c-d76e3d3d7269",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow often did the support agent successfully look up the same retail order more than once in a conversation? Give the number of distinct conversations with a repeat lookup, the number of successful lookups beyond the first per conversation and order, and total recorded support-agent spend on those conversations.",
+  "answer": {
+    "conversations": 112,
+    "additional_lookups": 143,
+    "spend_usd": 31.5098223,
+    "note": "Successful lookups were get_order_details calls with status OK."
+  },
+  "final": "{\n  \"conversations\": 112,\n  \"additional_lookups\": 143,\n  \"spend_usd\": 31.5098223,\n  \"note\": \"Successful lookups were get_order_details calls with status OK.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.0701214,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:44:20.755225+00:00",
+  "seconds": 32.38022520800587,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 8,
+  "mcpResponseBytes": 17201,
+  "usage": {
+    "input_tokens": 80262,
+    "cached_input_tokens": 63449,
+    "cache_write_input_tokens": 16801,
+    "output_tokens": 2175,
+    "reasoning_output_tokens": 351
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

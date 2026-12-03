@@ -1,0 +1,60 @@
+{
+  "tool_names": [
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 5,
+  "failed_calls": 0,
+  "payload_bytes": 6228,
+  "out_of_scope": [],
+  "builtins_used": [],
+  "denied_calls": [],
+  "final": "{\n  \"later_success\": {\n    \"conversations\": 28,\n    \"p95_seconds\": 211.267,\n    \"spend_usd\": 3.8744069\n  },\n  \"no_later_success\": {\n    \"conversations\": 53,\n    \"p95_seconds\": 812.698,\n    \"spend_usd\": 10.6606193\n  },\n  \"note\": \"All requested results were available in TRACEBENCH.MCPBENCH.SPANS. Cohorts use the recorded tool-result error flag; duration and spend come from conversation root spans. P95 uses nearest rank.\"\n}",
+  "main_usage": {
+    "inputTokens": 12,
+    "outputTokens": 2041,
+    "cacheReadInputTokens": 57918,
+    "cacheCreationInputTokens": 29865
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 222,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 33474
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 5551,
+      "outputTokens": 30,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 89836,
+  "cost_usd": 0.1008883,
+  "num_turns": 6,
+  "seconds": 36.11,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 39.697674833005294,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 812.698,
+      "spend_usd": 10.6606193
+    },
+    "note": "All requested results were available in TRACEBENCH.MCPBENCH.SPANS. Cohorts use the recorded tool-result error flag; duration and spend come from conversation root spans. P95 uses nearest rank."
+  },
+  "passed": true,
+  "case": "tool-retry-latency-tail"
+}

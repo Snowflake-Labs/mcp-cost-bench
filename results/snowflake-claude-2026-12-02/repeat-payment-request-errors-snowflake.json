@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 42501,
+  "source": "snowflake",
+  "case": "repeat-payment-request-errors",
+  "session": "41f20c7c-31c4-4db4-8e36-5c07b316e4e7",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 69.37776162501541,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 13,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 12
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 11,
+    "bills": 11,
+    "spend_usd": 1.4272478,
+    "note": "Counted only send_payment_request calls made by the support agent (requestor=assistant) in telecom conversations inside the archive window. Calls were grouped by original full trace ID and bill_id. A pair matched if it had at least 2 requests and at least 1 returned an error (status ERROR, is_error=true). The pairs are 9 for bill B1003 and 2 for B1002. One more conversation requested bill B1234321 twice with no error, so it is excluded. Calls with a missing or empty bill_id were excluded; none repeated a bill anyway. Spend is the sum of agent_cost_usd on the 11 conversation root spans; adding up the cost_usd of each conversation's assistant-message spans gives the same total."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 171387,
+    "cache_creation_input_tokens": 27781,
+    "output_tokens": 4668
+  },
+  "cost": 0.26663039999999993,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

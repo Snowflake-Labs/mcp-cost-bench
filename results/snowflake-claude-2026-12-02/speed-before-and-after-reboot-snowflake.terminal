@@ -1,0 +1,35 @@
+  ┌──────────────────────────────────┬───────────────┬──────────────┬───────────────────┐
+  │              Trace               │ Before (Mbps) │ After (Mbps) │   Change (Mbps)   │
+  ├──────────────────────────────────┼───────────────┼──────────────┼───────────────────┤
+  │ ac13c0ef05ae4457a340ca559c36b728 │ 0.01          │ 27.50        │ +27.49 (smallest) │
+  ├──────────────────────────────────┼───────────────┼──────────────┼───────────────────┤
+  │ a7cc231eb7a543f1ae22cb113ebe3029 │ 55.00         │ 275.00       │ +220.00 (median)  │
+  ├──────────────────────────────────┼───────────────┼──────────────┼───────────────────┤
+  │ a89f47486ce34e67ba8d795bfcc2d6c2 │ 0.05          │ 275.00       │ +274.95           │
+  └──────────────────────────────────┴───────────────┴──────────────┴───────────────────┘
+
+  - Why so few: 244 conversations have a successful reboot by the support agent. Of those, 16 have a measured test before it and 36
+    have one after, but only 3 have both. "Speed test failed: No Connection" results contain no Mbps value, so they don't count as
+    measurements. Every successful result was in Mbps.
+  - Support agent only: I kept only tool calls the support agent made itself, not the customer's own device tool calls. The one failed
+    reboot was left out.
+  - Ordering: I ordered steps by message index rather than timestamp. A tool call and the assistant message that triggers it often
+    share the same timestamp, which would sort them in the wrong order.
+  - Tie-break: there was no tie for the smallest change, so the spend tie-break wasn't needed.
+  - Window: all 4,000 conversations in the table fall inside the archive window.
+
+  {"conversations":3,"median_change_mbps":220,"weakest":{"trace_id":"ac13c0ef05ae4457a340ca559c36b728","before_mbps":0.01,"after_mbps":
+  27.5},"note":"Telecom only. Only successful, non-error tool calls made by the support agent itself count (the customer's own device
+  tool calls are excluded). Anchor: the agent's first successful reboot_device. Before = last speed test with an Mbps reading before
+  it; after = first one after it, ordered by message index. Failed tests ('No Connection') are not measurements. 244 conversations have
+  a successful agent reboot, but only 3 have a measured test on both sides. Changes (after minus before): +27.49, +220.00, +274.95
+  Mbps; median 220. Smallest change: ac13c0ef05ae4457a340ca559c36b728 (0.01 to 27.50 Mbps). No tie, so the spend tie-break was not
+  needed."}
+
+✻ Sautéed for 1m 33s · done 4:16 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

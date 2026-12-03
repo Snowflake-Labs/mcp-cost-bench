@@ -1,0 +1,76 @@
+{
+  "tool_names": [
+    "mcp__observability__get_sql_schema",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "system_todo_write"
+  ],
+  "mcp_calls": 10,
+  "failed_calls": 0,
+  "payload_bytes": 15419,
+  "out_of_scope": [
+    "system_todo_write"
+  ],
+  "builtins_used": [],
+  "denied_calls": [],
+  "final": "{\n  \"recovered\": {\n    \"conversations\": 0,\n    \"spend_usd\": 0,\n    \"most_expensive_trace_id\": null\n  },\n  \"escalated\": {\n    \"conversations\": 9,\n    \"spend_usd\": 0.8274272,\n    \"most_expensive_trace_id\": \"8fdff47c0576486a97b91e8bd5e4fc92\"\n  },\n  \"unresolved\": {\n    \"conversations\": 3,\n    \"spend_usd\": 0.4928552,\n    \"most_expensive_trace_id\": \"a885fa0e05304339889cff19b9da41d5\"\n  },\n  \"note\": \"TRACEBENCH.MCPBENCH.SPANS recorded no successful same-line resume after the first failure, so there is no recovered trace to rank. Spend covers each entire conversation.\"\n}",
+  "main_usage": {
+    "inputTokens": 26,
+    "outputTokens": 3968,
+    "cacheReadInputTokens": 216965,
+    "cacheCreationInputTokens": 15378
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 198,
+      "cacheReadInputTokens": 32752,
+      "cacheCreationInputTokens": 892
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 14714,
+      "outputTokens": 60,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 236337,
+  "cost_usd": 0.0998735,
+  "num_turns": 9,
+  "seconds": 55.183,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 59.6897645839781,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c0576486a97b91e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e05304339889cff19b9da41d5"
+    },
+    "note": "TRACEBENCH.MCPBENCH.SPANS recorded no successful same-line resume after the first failure, so there is no recovered trace to rank. Spend covers each entire conversation."
+  },
+  "passed": false,
+  "case": "line-resume-outcomes"
+}

@@ -1,0 +1,44 @@
+{
+  "payload_bytes": 16977,
+  "source": "snowflake",
+  "case": "cancellation-credits-by-payment-method",
+  "session": "edd935de-0753-4fff-9ddb-4d15124db039",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 54.310632791981334,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 10,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 9
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982.0
+    },
+    "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619.0
+    },
+    "note": "Source: TRACEBENCH.MCPBENCH.SPANS, spans starting in [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). There are 306 cancel_reservation tool spans, all in airline conversations, and every one succeeded (status OK, is_error false, reservation status 'cancelled'). No conversation cancelled the same reservation twice, so all 306 count as first successful cancellations. They cover 201 conversations and contain 318 negative payment-history entries: 200 credit_card and 118 gift_card. The payment method comes from the payment_id prefix. Credited USD is the sum of the absolute negative amounts. 18 conversations had credits on both methods and are counted once under each. No other payment-method types appeared in the cancellation results."
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 77235,
+    "cache_creation_input_tokens": 14096,
+    "output_tokens": 3294
+  },
+  "cost": 0.15187900000000001,
+  "model_requests": 9,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

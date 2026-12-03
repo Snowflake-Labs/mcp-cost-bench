@@ -1,0 +1,35 @@
+  Called observability 5 times (ctrl+o to expand)
+
+⏺ I've mapped the schema: traces hold root spans with domain/task/trial info, LLM spans with model and cost, and TOOL spans with
+  requestor and error flags. Next I'll check data quality—model name variants, duplicates, time range, and error flags. · summary
+
+  Called observability 7 times (ctrl+o to expand)
+
+⏺ 17 of the 114 retail tasks that both models ran got more expensive and less reliable with o4-mini. Task 99 had the largest increase,
+  about $0.0571 more per conversation.
+
+  {"qualifying_tasks":17,"top_tasks":[{"task_id":"99","gpt41_error_free":4,"o4mini_error_free":3,"mean_spend_increase_usd":0.057134},{"
+  task_id":"111","gpt41_error_free":3,"o4mini_error_free":2,"mean_spend_increase_usd":0.03627},{"task_id":"98","gpt41_error_free":4,"o4
+  mini_error_free":3,"mean_spend_increase_usd":0.028712},{"task_id":"3","gpt41_error_free":4,"o4mini_error_free":3,"mean_spend_increase
+  _usd":0.024843},{"task_id":"28","gpt41_error_free":4,"o4mini_error_free":3,"mean_spend_increase_usd":0.02435}],"note":"Source:
+  TRACEBENCH.MCPBENCH.SPANS. All 1,824 retail conversations fall inside the archive window. Each conversation used a single model.
+  GPT-4.1 is gpt-4.1-2025-04-14 and o4-mini is o4-mini-2025-04-16. Tasks were matched on the task_id attribute: 114 retail tasks have
+  conversations from both models, with 4 conversations (trials 0-3) per model for every task, and all of them were used. A
+  conversation's spend is the sum of its support-agent LLM cost_usd. Blank costs (the opening greeting) count as 0. These sums match
+  the conversation's recorded agent_cost_usd in every case. A conversation counts as error-free if none of its tool results requested
+  by the support agent has is_error=true. These flags match span status=ERROR exactly. A task qualifies if o4-mini's mean spend is
+  strictly higher than GPT-4.1's and its share of error-free conversations is strictly lower. Increases are o4-mini mean minus GPT-4.1
+  mean, rounded to 6 decimals. No requested result was unavailable."}
+
+  - Totals: Each task had 4 conversations per model, so a task qualified when o4-mini cost more on average and had fewer error-free
+    conversations.
+  - Smallest increases: Several qualifying tasks barely cost more. Task 13 rose by only about $0.0000077 per conversation and task 25
+    by about $0.000046. So the count of 17 includes some ties in all but name.
+
+✻ Cogitated for 1m 8s · done 4:09 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

@@ -1,0 +1,69 @@
+--- a/tau2_mcp_run.py
++++ b/tau2_mcp_run.py
+@@ -21,6 +21,7 @@
+ sources = ("braintrust", "langfuse")
+ rates = {"input": 2.0, "read": 0.1, "write": 2.5, "output": 10.0}
+ scope = {
++    "snowflake": ["query_sql", "get_sql_schema"],
+     "braintrust": ["sql_query", "infer_schema", "search_docs", "resolve_object", "list_recent_objects"],
+     "langfuse": [
+         "listObservations",
+@@ -96,7 +97,13 @@
+                 "OBSERVABILITY_MCP_APP_KEY": os.environ["TAU2_DATADOG_APP_KEY"],
+             },
+         )
+-    if source == "braintrust":
++    if source == "snowflake":
++        url = endpoint(
++            "TAU2_SNOWFLAKE_MCP_URL",
++            "https://" + os.environ["SNOWFLAKE_HOST"] + "/api/v2/databases/TRACEBENCH/schemas/MCPBENCH/mcp-servers/TAU2_MCP",
++        )
++        token = "Bearer " + os.environ["SNOWFLAKE_MCP_TOKEN"]
++    elif source == "braintrust":
+         url = endpoint("TAU2_BRAINTRUST_MCP_URL", "https://api.braintrust.dev/mcp")
+         token = "Bearer " + os.environ["BRAINTRUST_API_KEY"]
+     elif source == "langfuse":
+@@ -124,12 +131,17 @@
+         "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "NODE_EXTRA_CA_CERTS",
+         "OPENAI_API_KEY", "OPENAI_BASE_URL", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_OAUTH_TOKEN",
+         "CODEX_API_KEY", "CODEX_HOME", "CODEX_ROLLOUT_TRACE_ROOT",
++        "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_DEFAULT_HAIKU_MODEL", "ANTHROPIC_DEFAULT_SONNET_MODEL",
++        "ANTHROPIC_DEFAULT_OPUS_MODEL", "SNOWFLAKE_GATEWAY_TOKEN",
++        "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS", "ENABLE_TOOL_SEARCH",
+     }
+     return {name: value for name, value in os.environ.items() if name in allowed or name.startswith("LC_")}
+ 
+ 
+ def question_prompt(source, fixture, question):
+-    if source == "braintrust":
++    if source == "snowflake":
++        location = "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS."
++    elif source == "braintrust":
+         location = f"The support data is in Braintrust project {fixture['projectId']}."
+     elif source == "langfuse":
+         location = "The connected Langfuse project contains the support data."
+@@ -173,8 +185,23 @@
+         "-c",
+         'approval_policy="never"',
+     ]
++    gateway = os.environ.get("TAU2_CODEX_GATEWAY_URL")
++    if gateway:
++        args += [
++            "-c", 'model_provider="snowflake"',
++            "-c", f'model_providers.snowflake={{name="Snowflake",base_url={json.dumps(gateway)},'
++                  'env_key="SNOWFLAKE_GATEWAY_TOKEN",wire_api="responses"}',
++        ]
++        if model_catalog is None:
++            alias = workdir / "gateway-model-catalog.json"
++            if not alias.exists():
++                catalog = json.loads(subprocess.check_output(["codex", "debug", "models"], env=env, timeout=60))
++                entry = next(e for e in catalog["models"] if e["slug"] == model)
++                catalog["models"].append({**entry, "slug": os.environ["TAU2_CODEX_MODEL_SLUG"]})
++                alias.write_text(json.dumps(catalog))
++            args += ["-c", f"model_catalog_json={json.dumps(str(alias))}"]
+     if not use_codex_defaults:
+-        args += ["-m", model, "-c", f'model_reasoning_effort="{effort}"']
++        args += ["-m", os.environ.get("TAU2_CODEX_MODEL_SLUG", model), "-c", f'model_reasoning_effort="{effort}"']
+     if model_catalog is not None:
+         args += ["-c", f"model_catalog_json={json.dumps(str(model_catalog))}"]
+     args += ["-c", f"mcp_servers.observability.url={json.dumps(url)}"]

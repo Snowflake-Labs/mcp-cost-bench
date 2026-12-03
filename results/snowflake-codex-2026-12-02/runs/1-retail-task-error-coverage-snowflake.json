@@ -1,0 +1,77 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "retail-task-error-coverage",
+  "codexSessionId": "01a238b2-6b03-7763-8ddd-ef7af2f39d8e",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow many distinct retail support tasks had at least one conversation with a recorded support-agent tool error? Give the number of distinct tasks, the number of conversations with at least one such error, and total recorded support-agent spend on those conversations. A conversation counts once even if several tools errored.",
+  "answer": {
+    "tasks": 83,
+    "conversations": 446,
+    "spend_usd": 48.9472254,
+    "note": ""
+  },
+  "final": "{\"tasks\":83,\"conversations\":446,\"spend_usd\":48.9472254,\"note\":\"\"}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.0667262,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:39:06.407943+00:00",
+  "seconds": 25.88346370801446,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 7,
+  "mcpResponseBytes": 14124,
+  "usage": {
+    "input_tokens": 84334,
+    "cached_input_tokens": 67122,
+    "cache_write_input_tokens": 17200,
+    "output_tokens": 1699,
+    "reasoning_output_tokens": 261
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

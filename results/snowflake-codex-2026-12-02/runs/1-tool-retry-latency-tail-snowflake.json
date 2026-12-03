@@ -1,0 +1,104 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "tool-retry-latency-tail",
+  "codexSessionId": "01a238ae-26c3-7753-8d3e-bddd8b993aa6",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 6,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAmong telecom conversations with a failed support-agent tool call, take the first failed tool call in each conversation. Compare conversations where that same tool later succeeded with conversations where it never succeeded after that failure. Use the recorded error flag for tool results. For each cohort, report the exact conversation count, p95 end-to-end duration in seconds, and total recorded support-agent spend. Use nearest-rank p95.",
+  "answer": {
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 812.698,
+      "spend_usd": 10.6606193
+    },
+    "note": "Nearest-rank p95 uses the recorded conversation start and end. Child spans extend beyond the recorded end in eight conversations."
+  },
+  "final": "{\n  \"later_success\": {\n    \"conversations\": 28,\n    \"p95_seconds\": 211.267,\n    \"spend_usd\": 3.8744069\n  },\n  \"no_later_success\": {\n    \"conversations\": 53,\n    \"p95_seconds\": 812.698,\n    \"spend_usd\": 10.6606193\n  },\n  \"note\": \"Nearest-rank p95 uses the recorded conversation start and end. Child spans extend beyond the recorded end in eight conversations.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.1072384,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:34:26.789960+00:00",
+  "seconds": 52.54005850001704,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 11,
+  "mcpResponseBytes": 27036,
+  "usage": {
+    "input_tokens": 104590,
+    "cached_input_tokens": 84154,
+    "cache_write_input_tokens": 20422,
+    "output_tokens": 4774,
+    "reasoning_output_tokens": 1193
+  },
+  "modelRequests": 7,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

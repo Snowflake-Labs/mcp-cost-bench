@@ -1,0 +1,35 @@
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ Found 641 telecom traces with empty root input and no customer message spans. I'll check whether the customer text is preserved
+  elsewhere, like in the LLM inputs. · summary
+
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ 130 telecom conversations meet both conditions in the conversations that still have customer messages, with $11.9557351 in recorded
+  support-agent spend. The count is probably too low, though: 641 of the 1,376 telecom conversations have no customer messages stored,
+  and 199 of those had a successful transfer to a human.
+
+  - "No service" match: I searched customer messages only, ignoring case. That found 312 messages across 225 telecom conversations. A
+    looser pattern allowing other separators between the words found no extra matches. Agent replies, tool outputs (which say
+    "no_service") and transfer summaries were excluded.
+  - Successful transfer: a transfer to a human that the support agent requested and that returned "Transfer successful" with no error.
+    542 telecom conversations had one.
+  - Overlap: 130 conversations, each counted once by trace ID. All of them fall inside the archive window.
+  - Spend: the per-conversation agent cost matches the sum of the agent's own costs exactly for every trace, so $11.9557351 is the same
+    either way.
+
+  {"conversations":130,"spend_usd":11.9557351,"note":"Counted telecom conversations (one per trace_id, all within
+  [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z)) where a customer message contained 'no service' (case-insensitive) and the
+  support agent's transfer_to_human_agents call returned 'Transfer successful' with no error. Spend is the summed root agent_cost_usd,
+  which equals the summed LLM span costs exactly. Data gap: 641 of 1,376 telecom conversations have no stored customer messages (no
+  user-message spans and an empty root input), so the phrase cannot be checked for them. 199 of those had a successful transfer, so the
+  true count may be higher than 130. Agent replies, tool outputs ('no_service') and transfer summaries were not counted as customer
+  messages."}
+
+✻ Brewed for 1m 35s · done 4:20 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

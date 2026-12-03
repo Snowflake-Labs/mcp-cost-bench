@@ -1,0 +1,27 @@
+{
+  "snowflake": {
+    "spend": 5.5207646,
+    "tokens": 4.144567,
+    "calls": 257,
+    "mb": 0.775114,
+    "seconds": 72.39713202099665,
+    "correct": 20
+  },
+  "upstream": {
+    "agent": "claude",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "code_mode": "off",
+    "source": "snowflake",
+    "correct": 20,
+    "attempts": 20,
+    "model_tokens": 4144567,
+    "model_spend_usd": 5.5207646,
+    "spend_per_correct_usd": 0.27603823,
+    "mcp_calls": 257,
+    "mcp_response_bytes": 775114,
+    "median_seconds": 72.39713202099665
+  },
+  "isolation_passed": true
+}

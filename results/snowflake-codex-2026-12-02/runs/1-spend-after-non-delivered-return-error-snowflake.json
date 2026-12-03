@@ -1,0 +1,73 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "spend-after-non-delivered-return-error",
+  "codexSessionId": "01a238b5-d526-7b30-8972-0d2cbcf0060f",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind the most expensive retail conversation where the support agent tried to return an item and got \"Non-delivered order cannot be returned\". Give the trace ID, the order ID on the first matching error, the total recorded support-agent spend, and the sum of recorded support-agent generation costs strictly after that error.",
+  "answer": {
+    "trace_id": "5cc634385f26465298f202accac90640",
+    "order_id": "#W2417020",
+    "spend_usd": 0.417483,
+    "spend_after_error_usd": 0.113271,
+    "note": ""
+  },
+  "final": "{\n  \"trace_id\": \"5cc634385f26465298f202accac90640\",\n  \"order_id\": \"#W2417020\",\n  \"spend_usd\": 0.417483,\n  \"spend_after_error_usd\": 0.113271,\n  \"note\": \"\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.07612110000000001,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:42:50.193135+00:00",
+  "seconds": 90.55802525000763,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 6,
+  "mcpResponseBytes": 19133,
+  "usage": {
+    "input_tokens": 89271,
+    "cached_input_tokens": 69771,
+    "cache_write_input_tokens": 19488,
+    "output_tokens": 2040,
+    "reasoning_output_tokens": 406
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

@@ -1,0 +1,48 @@
+{
+  "tool_names": [
+    "skill",
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 4,
+  "failed_calls": 0,
+  "payload_bytes": 10425,
+  "out_of_scope": [],
+  "builtins_used": [
+    "skill"
+  ],
+  "denied_calls": [],
+  "final": "{\n  \"conversations\": 20,\n  \"spend_usd\": 0.1337208,\n  \"note\": \"Source: TRACEBENCH.MCPBENCH.SPANS. Combined spend includes all recorded support-agent model calls in the 20 qualifying conversations.\"\n}",
+  "main_usage": {
+    "inputTokens": 12,
+    "outputTokens": 1901,
+    "cacheReadInputTokens": 211625,
+    "cacheCreationInputTokens": 10462
+  },
+  "side_usage": {
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 7699,
+      "outputTokens": 30,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 224000,
+  "cost_usd": 0.0663515,
+  "num_turns": 6,
+  "seconds": 34.106,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 37.711280292016454,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "conversations": 20,
+    "spend_usd": 0.1337208,
+    "note": "Source: TRACEBENCH.MCPBENCH.SPANS. Combined spend includes all recorded support-agent model calls in the 20 qualifying conversations."
+  },
+  "passed": true,
+  "case": "concentrated-model-spend"
+}

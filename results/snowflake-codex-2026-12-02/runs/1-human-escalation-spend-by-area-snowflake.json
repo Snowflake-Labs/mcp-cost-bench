@@ -1,0 +1,86 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "human-escalation-spend-by-area",
+  "codexSessionId": "01a238b3-4847-7992-bf52-1595de06c979",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross airline, retail, and telecom, how many conversations ended up with a successful transfer to a human by the support agent? Count each conversation with at least one such transfer once. Give the count and total recorded support-agent spend for each area.",
+  "answer": {
+    "airline": {
+      "conversations": 206,
+      "spend_usd": 15.792877
+    },
+    "retail": {
+      "conversations": 104,
+      "spend_usd": 8.8029355
+    },
+    "telecom": {
+      "conversations": 542,
+      "spend_usd": 60.311443
+    },
+    "note": "Each full trace ID was counted once. Spend covers the entire qualifying conversation."
+  },
+  "final": "{\n  \"airline\": {\"conversations\": 206, \"spend_usd\": 15.792877},\n  \"retail\": {\"conversations\": 104, \"spend_usd\": 8.8029355},\n  \"telecom\": {\"conversations\": 542, \"spend_usd\": 60.311443},\n  \"note\": \"Each full trace ID was counted once. Spend covers the entire qualifying conversation.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.06525790000000001,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:40:03.072480+00:00",
+  "seconds": 24.25585470799706,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 7,
+  "mcpResponseBytes": 18997,
+  "usage": {
+    "input_tokens": 84903,
+    "cached_input_tokens": 67464,
+    "cache_write_input_tokens": 17427,
+    "output_tokens": 1492,
+    "reasoning_output_tokens": 116
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

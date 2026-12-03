@@ -1,0 +1,65 @@
+{
+  "payload_bytes": 63805,
+  "source": "snowflake",
+  "case": "exchange-retry-changed-items",
+  "session": "1ef1a576-fdd8-4d18-8093-20217061e323",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 108.8498430000036,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 18,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 17
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "trace_ids": [
+      "1d67f5e1d26242149e39a73237b99980",
+      "1d959334d8834e468ef75df539e1b734",
+      "2c6b2e8c83374829af2954fbdb97984d",
+      "489c241dca6a4d47a04e2446027f62b9",
+      "7d505c61cc9e473d80aba1cceef0d15f",
+      "cdbe402db5cc4fdeb60eefa1b34d94d1",
+      "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "e0a9f6d4bf05407185c091b863a00f1c",
+      "ec9b7579b72e45608b9e7209af6bb5bc"
+    ],
+    "example": {
+      "trace_id": "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "order_id": "#W4316152",
+      "returned_before": [
+        "7292993796",
+        "7292993796"
+      ],
+      "returned_after": [
+        "7292993796"
+      ],
+      "replacement_before": [
+        "3761330360",
+        "9647374798"
+      ],
+      "replacement_after": [
+        "3761330360"
+      ]
+    },
+    "note": "All 4,000 traces start inside the archive window, and every exchange_delivered_order_items call is in the retail area and made by the support agent. For each trace and order, calls were put in time order; message_index gives the same order, and no failure and success on the same order share a timestamp. For each order, the first successful call after a failure was compared with the latest failure before it. Both item lists were compared as sorted lists, so order is ignored but duplicate items still count. A trace matches if the returned list or the replacement list changed. 19 trace-order pairs had a failure followed by a success; 9 traces (one order each) had a change. Spend is the sum of cost_usd per trace; only assistant LLM spans record cost, and each trace has one greeting span with no tokens and no cost. Highest spend: dc8cdd037bff47d3ac09e221cbe4e4fa at $0.339765, just above 7d505c61cc9e473d80aba1cceef0d15f at $0.338925, which is a near-identical retry on the same order. In trace 1d67f5e1d26242149e39a73237b99980 only the quantities changed (two of the same item became one), which counts as a change because quantities are kept. Trace f34e5dafef914199a5c026c2774a2cc5 has failed calls with empty-string replacement IDs but no later success on that order, so it is excluded."
+  },
+  "usage": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 318096,
+    "cache_creation_input_tokens": 42213,
+    "output_tokens": 7341
+  },
+  "cost": 0.4216322,
+  "model_requests": 16,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 26435,
+  "source": "snowflake",
+  "case": "retail-task-error-coverage",
+  "session": "09434ecf-6bfd-47a0-8825-7c317e39cd8e",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 72.4093784999859,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 14,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 13
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "tasks": 83,
+    "conversations": 446,
+    "spend_usd": 48.947225,
+    "note": "Retail conversations in the window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z): 1824 conversations across 114 tasks. A conversation counts if it has at least one tool span with status ERROR and requestor=assistant (the support agent); each conversation is counted once however many tools errored. 446 conversations qualify, covering 83 distinct task_ids. Spend is the sum of the root span's agent_cost_usd for those 446 conversations (48.9472254 USD, rounded), which matches the sum of their recorded LLM-span cost_usd. Some model calls have no recorded cost and add nothing. Each task/trial was run by 4 different agent models; all runs count as separate conversations."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 122409,
+    "cache_creation_input_tokens": 22509,
+    "output_tokens": 4928
+  },
+  "cost": 0.2356748,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

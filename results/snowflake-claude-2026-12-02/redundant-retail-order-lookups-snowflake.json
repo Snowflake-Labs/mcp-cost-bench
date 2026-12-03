@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 35952,
+  "source": "snowflake",
+  "case": "redundant-retail-order-lookups",
+  "session": "9da721be-85fe-455a-8fd7-34e537a18244",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 70.88096387500991,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 17,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 16
+  },
+  "failed_calls": 1,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 112,
+    "additional_lookups": 143,
+    "spend_usd": 31.5098223,
+    "note": "A lookup is a get_order_details call in a retail conversation with status OK. The table has 4000 conversations, one trace each, and every span falls inside [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). There were 4891 successful lookups across 4748 distinct conversation and order pairs, so 143 lookups went beyond the first. All 119 failed lookups ('Error: Order not found', including 91 with malformed order IDs) are excluded. Every successful lookup returned the order ID it was given, and no two have the same message index, so none are duplicate rows. Spend is the sum of cost_usd on the agent's LLM spans in the 112 conversations. The only spans with no recorded cost are the opening greetings, which used no tokens."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 202826,
+    "cache_creation_input_tokens": 25536,
+    "output_tokens": 4361
+  },
+  "cost": 0.2555692,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

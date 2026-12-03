@@ -1,0 +1,33 @@
+{
+  "payload_bytes": 0,
+  "source": "snowflake",
+  "case": "cache-warmup",
+  "session": "7f718776-dce0-4b5b-b9db-430878db6736",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 3.1576562089903746,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 0,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {},
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 861,
+  "answer": {
+    "ready": true
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_read_input_tokens": 861,
+    "cache_creation_input_tokens": 2573,
+    "output_tokens": 9
+  },
+  "cost": 0.013225200000000001,
+  "model_requests": 1,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

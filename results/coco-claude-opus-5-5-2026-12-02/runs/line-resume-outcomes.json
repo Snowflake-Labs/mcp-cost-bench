@@ -1,0 +1,77 @@
+{
+  "tool_names": [
+    "cortex_sense",
+    "tool_search",
+    "cortex_sense",
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 12,
+  "failed_calls": 0,
+  "payload_bytes": 46484,
+  "out_of_scope": [],
+  "builtins_used": [
+    "cortex_sense"
+  ],
+  "denied_calls": [],
+  "final": "I'll start by pulling the documented context for the SPANS table, then look for a SQL execution tool.No Cortex Sense context exists for this table, so I'll work from the schema directly. Next I'll profile the data.Telecom has 1,376 conversations. Only 12 `resume_line` spans have status ERROR, so I'll also check whether the error text shows up in spans marked OK and how trace IDs are formatted.Next I'll search for the error text in every span, any tool, either case.The error appears only in 12 `resume_line` ERROR spans, one per trace, all from the assistant. Next I'll check how cost is recorded and look for duplicate spans.Cost is recorded only on assistant LLM spans; some of those have null cost, which I'll leave out. Next I'll pull each failing trace's later resume and transfer calls.Root-span `agent_cost_usd` matches the summed LLM span costs in all 12 traces, and timestamps agree with `message_index`. Next I'll run the final classification and totals.I found 12 telecom conversations with this error, one failure each. None recovered: 9 were escalated to a human and 3 were left unresolved.\n\n- **Recovered (0):** no conversation had a successful `resume_line` on the same line after the failure. Two conversations (`245b66b3\u2026`, `845039794\u2026`) had resumed line L1002 successfully *before* the failure. Their later retry is what failed, so they don't count as recovered.\n- **Escalated (9):** each has a `transfer_to_human_agents` call with status OK and \"Transfer successful\", timed after the failure.\n- **Unresolved (3):** no transfer call at all. In one (`a885fa0e\u2026`) the agent offered a transfer in its last message but never made the call.\n\nSpend is the sum of `cost_usd` on the support agent's LLM spans, and it matches the `agent_cost_usd` total on each conversation's top-level span. In 9 of the 12 conversations, one LLM span has no cost recorded, so those are excluded from the totals.\n\n```json\n{\n  \"recovered\": {\n    \"conversations\": 0,\n    \"spend_usd\": 0,\n    \"most_expensive_trace_id\": null\n  },\n  \"escalated\": {\n    \"conversations\": 9,\n    \"spend_usd\": 0.8274272,\n    \"most_expensive_trace_id\": \"8fdff47c0576486a97b91e8bd5e4fc92\"\n  },\n  \"unresolved\": {\n    \"conversations\": 3,\n    \"spend_usd\": 0.4928552,\n    \"most_expensive_trace_id\": \"a885fa0e05304339889cff19b9da41d5\"\n  },\n  \"note\": \"Source: TRACEBENCH.MCPBENCH.SPANS, archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). 12 telecom conversations had a resume_line span with status ERROR and 'Error: Line must be suspended to resume' (one failure each, all for customer C1001: 10 on line L1002, 2 on L1001). Outcomes were judged on events after each conversation's first such failure. Recovered: none had a later successful resume_line on the same line_id. Two conversations (245b66b355144b669028cf4fd83caf37, 845039794f7341dfbecd5f460fcdf33c) resumed L1002 successfully before the failure; that does not count as recovery. Escalated: a transfer_to_human_agents span with status OK and 'Transfer successful' after the failure. Unresolved: neither; a885fa0e05304339889cff19b9da41d5 offered a transfer in its final message but never called the transfer tool. Spend is the sum of non-null cost_usd on assistant LLM spans, which matches the root span's agent_cost_usd. In 9 of the 12 conversations one assistant LLM span has no recorded cost and is excluded. The recovered group is empty, so its spend is 0 and its trace ID is null.\"\n}\n```",
+  "main_usage": {
+    "inputTokens": 22,
+    "outputTokens": 6901,
+    "cacheReadInputTokens": 264695,
+    "cacheCreationInputTokens": 71662
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 241,
+      "cacheReadInputTokens": 33644,
+      "cacheCreationInputTokens": 0
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 29370,
+      "outputTokens": 72,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 343280,
+  "cost_usd": 0.549357,
+  "num_turns": 10,
+  "seconds": 97.19,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 101.77288200001931,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c0576486a97b91e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e05304339889cff19b9da41d5"
+    },
+    "note": "Source: TRACEBENCH.MCPBENCH.SPANS, archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). 12 telecom conversations had a resume_line span with status ERROR and 'Error: Line must be suspended to resume' (one failure each, all for customer C1001: 10 on line L1002, 2 on L1001). Outcomes were judged on events after each conversation's first such failure. Recovered: none had a later successful resume_line on the same line_id. Two conversations (245b66b355144b669028cf4fd83caf37, 845039794f7341dfbecd5f460fcdf33c) resumed L1002 successfully before the failure; that does not count as recovery. Escalated: a transfer_to_human_agents span with status OK and 'Transfer successful' after the failure. Unresolved: neither; a885fa0e05304339889cff19b9da41d5 offered a transfer in its final message but never called the transfer tool. Spend is the sum of non-null cost_usd on assistant LLM spans, which matches the root span's agent_cost_usd. In 9 of the 12 conversations one assistant LLM span has no recorded cost and is excluded. The recovered group is empty, so its spend is 0 and its trace ID is null."
+  },
+  "passed": true,
+  "case": "line-resume-outcomes"
+}

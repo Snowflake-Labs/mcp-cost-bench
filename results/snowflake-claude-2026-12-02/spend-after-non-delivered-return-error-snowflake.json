@@ -1,0 +1,40 @@
+{
+  "payload_bytes": 98442,
+  "source": "snowflake",
+  "case": "spend-after-non-delivered-return-error",
+  "session": "612f43d1-c545-4d63-8b45-3dd1ab067340",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 51.300946875009686,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 9,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 8
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "trace_id": "5cc634385f26465298f202accac90640",
+    "order_id": "#W2417020",
+    "spend_usd": 0.417483,
+    "spend_after_error_usd": 0.113271,
+    "note": "19 retail conversations in the window hit 'Error: Non-delivered order cannot be returned' from return_delivered_order_items. This one has the highest support-agent spend; the next is b12c882f4d4e4c27a6e34c951e91081f at 0.404592. The trace has exactly one matching error, at 2026-12-01 17:13:02.997 UTC (message_index 29), on order #W2417020. spend_usd is the sum of the agent's generation costs (claude-3-7-sonnet) and matches the agent_cost_usd on the root span. User and tool spans have no recorded cost. spend_after_error_usd covers the 4 agent generations that started after the error (message_index 30, 32, 34, 36); none share the error's timestamp. The trace has one root span, no duplicate spans, and falls entirely inside the archive window."
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 202525,
+    "cache_creation_input_tokens": 55864,
+    "output_tokens": 3305
+  },
+  "cost": 0.385997,
+  "model_requests": 9,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

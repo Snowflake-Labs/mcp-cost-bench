@@ -1,0 +1,71 @@
+{
+  "tool_names": [
+    "cortex_sense",
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 19,
+  "failed_calls": 0,
+  "payload_bytes": 31344,
+  "out_of_scope": [],
+  "builtins_used": [
+    "cortex_sense"
+  ],
+  "denied_calls": [],
+  "final": "I'll start by inspecting the trace data schema with the observability tools.Let me profile the data for quirks (trace ID formats, domain labels, duplicates, window bounds).Root spans use an empty-string parent. Tool spans carry a `requestor` attribute \u2014 telecom has user-side tools too, so let me check that.81 telecom conversations have a failed support-agent (`requestor=assistant`) tool call. Let me check whether the tool output carries its own error flag distinct from `status`.The output has an `is_error` field \u2014 the recorded error flag. Checking it against `status`:Data is clean: `is_error` matches `status` exactly, no duplicate spans, everything inside the window. Now checking ordering ties and how spend is recorded (root `agent_cost_usd` vs. LLM span costs).No ordering ties. The root filter returned nothing, so root parents are actually NULL (shown as empty); re-running with `IS NULL`.77 telecom traces have child spans ending after the root span closes (by up to ~42 min). Let me look at one full timeline to decide how to measure end-to-end duration.I found 81 telecom conversations where a support-agent tool call failed. In 28 of them the same tool later succeeded; in 53 it never did.\n\n```json\n{\n  \"later_success\": {\n    \"conversations\": 28,\n    \"p95_seconds\": 211.267,\n    \"spend_usd\": 3.8744069\n  },\n  \"no_later_success\": {\n    \"conversations\": 53,\n    \"p95_seconds\": 1517.191,\n    \"spend_usd\": 10.6606193\n  },\n  \"note\": \"Source: TRACEBENCH.MCPBENCH.SPANS, telecom only (1,376 conversations, all spans inside the archive window, no duplicate spans). Support-agent tool calls are TOOL spans with attributes.requestor='assistant'. Failure means output.is_error=true, which matches status='ERROR' exactly. The first failed call per conversation is the earliest by start_time (no ties). 'Later succeeded' means a support-agent call to the same tool name with is_error=false and a higher message_index; timestamps give the same order. User-side calls to the same tool name were not counted. Counting them would move 10 conversations into later_success. End-to-end duration runs from the first span's start to the last span's end in the trace. The root span alone is not used because in 77 telecom traces it closes before later messages (by up to about 42 min). Using root-span duration only, no_later_success p95 would be 812.698 s; later_success is unchanged at 211.267 s. p95 is nearest-rank, ceil(0.95*n): rank 27 of 28 and rank 51 of 53. Spend is the root agent_cost_usd, which equals the sum of the trace's LLM span cost_usd in every telecom conversation.\"\n}\n```\n\nThe one judgement call that changes a number is duration. In 77 telecom traces the root span closes while the conversation is still going, so I measured from the first span to the last. Measuring the root span alone would cut the no-later-success p95 from 1517.191 s to 812.698 s.",
+  "main_usage": {
+    "inputTokens": 26,
+    "outputTokens": 7779,
+    "cacheReadInputTokens": 695858,
+    "cacheCreationInputTokens": 139022
+  },
+  "side_usage": {
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 23059,
+      "outputTokens": 114,
+      "cacheReadInputTokens": 576,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 842685,
+  "cost_usd": 0.9899656,
+  "num_turns": 12,
+  "seconds": 111.305,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 116.1017291249882,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 1517.191,
+      "spend_usd": 10.6606193
+    },
+    "note": "Source: TRACEBENCH.MCPBENCH.SPANS, telecom only (1,376 conversations, all spans inside the archive window, no duplicate spans). Support-agent tool calls are TOOL spans with attributes.requestor='assistant'. Failure means output.is_error=true, which matches status='ERROR' exactly. The first failed call per conversation is the earliest by start_time (no ties). 'Later succeeded' means a support-agent call to the same tool name with is_error=false and a higher message_index; timestamps give the same order. User-side calls to the same tool name were not counted. Counting them would move 10 conversations into later_success. End-to-end duration runs from the first span's start to the last span's end in the trace. The root span alone is not used because in 77 telecom traces it closes before later messages (by up to about 42 min). Using root-span duration only, no_later_success p95 would be 812.698 s; later_success is unchanged at 211.267 s. p95 is nearest-rank, ceil(0.95*n): rank 27 of 28 and rank 51 of 53. Spend is the root agent_cost_usd, which equals the sum of the trace's LLM span cost_usd in every telecom conversation."
+  },
+  "passed": true,
+  "case": "tool-retry-latency-tail"
+}

@@ -1,0 +1,59 @@
+{
+  "started_at": "2026-12-02T21:33:45.572059+00:00",
+  "configuration": {
+    "agent": "codex",
+    "cli_version": "codex-cli 0.169.1",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "code_mode": true,
+    "codex_usd_per_million_tokens": {
+      "input": 2.0,
+      "read": 0.1,
+      "write": 2.5,
+      "output": 10.0
+    },
+    "sources": [
+      "snowflake"
+    ],
+    "cases": [
+      "matched-model-regressions",
+      "tool-retry-latency-tail",
+      "line-resume-outcomes",
+      "exchange-retry-changed-items",
+      "speed-before-and-after-reboot",
+      "refund-attribution-audit",
+      "no-connection-spend",
+      "no-service-escalations",
+      "retail-task-error-coverage",
+      "concentrated-model-spend",
+      "human-escalation-spend-by-area",
+      "cancellation-after-flight-change",
+      "cancellation-credits-by-payment-method",
+      "repeat-payment-request-errors",
+      "expensive-retail-first-failures",
+      "spend-after-non-delivered-return-error",
+      "redundant-retail-order-lookups",
+      "multi-tool-failures-without-escalation",
+      "wrong-item-return-or-exchange",
+      "multiple-cancellations"
+    ],
+    "archive_sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+    "cohort_sha256": "a89f06af06257f9f6852dba7898eda52079fb5aacc21b97ea972ae0a0eec33d1",
+    "fixtures": {
+      "snowflake": {
+        "from": "2026-12-01T12:49:34.925Z",
+        "to": "2026-12-01T21:12:54.384Z",
+        "sha256": "7b228947d3c90719fb4107ec501064edaa27ee21ea6ac72689eb417928e6aae9",
+        "cohortSha256": "a89f06af06257f9f6852dba7898eda52079fb5aacc21b97ea972ae0a0eec33d1",
+        "traces": 4000,
+        "spans": 133062
+      }
+    },
+    "available_tools": {
+      "snowflake": [
+        "get_sql_schema",
+        "query_sql"
+      ]
+    }
+  }
+}

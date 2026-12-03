@@ -1,0 +1,53 @@
+{
+  "payload_bytes": 18361,
+  "source": "snowflake",
+  "case": "expensive-retail-first-failures",
+  "session": "b38ad91c-5aa7-4473-a487-ad1700b3eb00",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 46.77139345899923,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 9,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 8
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "tools": [
+      {
+        "tool": "find_user_id_by_email",
+        "conversations": 109,
+        "spend_usd": 17.7808248
+      },
+      {
+        "tool": "exchange_delivered_order_items",
+        "conversations": 96,
+        "spend_usd": 10.5340937
+      },
+      {
+        "tool": "return_delivered_order_items",
+        "conversations": 62,
+        "spend_usd": 7.4038911
+      }
+    ],
+    "note": "I looked at retail conversations in TRACEBENCH.MCPBENCH.SPANS within the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). All 1,824 retail conversations fall inside it. A recorded support-agent tool error means a TOOL span with status ERROR and requestor 'assistant'. In retail, 446 conversations have at least one. Each of those conversations is assigned to its first failed tool, ordered by start_time. In 15 conversations, two failed tool calls have the same start_time. I broke those ties by message_index (lower first) and then span_id. In 7 of the 15 the two tools differ (for example, find_user_id_by_email vs find_user_id_by_name_zip). Breaking those ties the other way would not change the top three. Spend is the whole conversation's recorded support-agent spend, taken from the root span's agent_cost_usd. It matches the sum of the assistant LLM span cost_usd for every conversation. The rest of the ranking is modify_pending_order_items (37 conversations, $6.0160), get_order_details (74, $3.8395), find_user_id_by_name_zip (59, $2.9507), get_product_details (5, $0.3239), modify_pending_order_address (2, $0.0738) and modify_pending_order_payment (2, $0.0245)."
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 52209,
+    "cache_creation_input_tokens": 13130,
+    "output_tokens": 3333
+  },
+  "cost": 0.14281580000000002,
+  "model_requests": 8,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

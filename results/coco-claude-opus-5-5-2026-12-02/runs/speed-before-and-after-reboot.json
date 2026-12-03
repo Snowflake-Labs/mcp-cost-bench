@@ -1,0 +1,69 @@
+{
+  "tool_names": [
+    "cortex_sense",
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 14,
+  "failed_calls": 0,
+  "payload_bytes": 35786,
+  "out_of_scope": [],
+  "builtins_used": [
+    "cortex_sense"
+  ],
+  "denied_calls": [],
+  "final": "I'll start by inspecting the trace data schema and any available context documents.Support-agent calls are identified by `attributes:requestor = 'assistant'`. Now I'll build the before/after pairing around each trace's first successful agent reboot.Ordering is consistent. Now computing the pairs and spend.Only 3 pairs came out, so I'm checking the intermediate counts to make sure the filter isn't too strict.Three conversations have a measured speed test on both sides of the support agent's first successful reboot. The median change is **+220 Mbps**, and the smallest change was in trace `ac13c0ef05ae4457a340ca559c36b728`, which went from 0.01 to 27.50 Mbps.\n\n```json\n{\n  \"conversations\": 3,\n  \"median_change_mbps\": 220,\n  \"weakest\": {\n    \"trace_id\": \"ac13c0ef05ae4457a340ca559c36b728\",\n    \"before_mbps\": 0.01,\n    \"after_mbps\": 27.5\n  },\n  \"note\": \"Source: TRACEBENCH.MCPBENCH.SPANS, telecom domain, window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). Support-agent calls are tool spans with attributes.requestor='assistant'; the user's own reboots and speed tests are excluded. First successful reboot = earliest reboot_device by message_index with status OK and is_error=false. A measured test is a successful run_speed_test whose output reads 'Speed Test Result: X Mbps'; 'Speed test failed: No Connection' results are not measurements. Of 244 conversations with a successful agent reboot, 16 had a measured test before it and 36 after, but only 3 had both. Paired changes (after minus before): ac13c0ef05ae4457a340ca559c36b728 0.01->27.5 (+27.49); a7cc231eb7a543f1ae22cb113ebe3029 55->275 (+220); a89f47486ce34e67ba8d795bfcc2d6c2 0.05->275 (+274.95). Every change is an increase, so the smallest change is the same whether measured by signed value or by size. There was no tie, so the spend tie-break was not needed.\"\n}\n```\n\n_1 citation from Cortex Sense_",
+  "main_usage": {
+    "inputTokens": 28,
+    "outputTokens": 7063,
+    "cacheReadInputTokens": 403561,
+    "cacheCreationInputTokens": 51354
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 188,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 33431
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 22877,
+      "outputTokens": 84,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 462006,
+  "cost_usd": 0.4788542,
+  "num_turns": 13,
+  "seconds": 113.208,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 118.5096747080097,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "conversations": 3,
+    "median_change_mbps": 220,
+    "weakest": {
+      "trace_id": "ac13c0ef05ae4457a340ca559c36b728",
+      "before_mbps": 0.01,
+      "after_mbps": 27.5
+    },
+    "note": "Source: TRACEBENCH.MCPBENCH.SPANS, telecom domain, window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). Support-agent calls are tool spans with attributes.requestor='assistant'; the user's own reboots and speed tests are excluded. First successful reboot = earliest reboot_device by message_index with status OK and is_error=false. A measured test is a successful run_speed_test whose output reads 'Speed Test Result: X Mbps'; 'Speed test failed: No Connection' results are not measurements. Of 244 conversations with a successful agent reboot, 16 had a measured test before it and 36 after, but only 3 had both. Paired changes (after minus before): ac13c0ef05ae4457a340ca559c36b728 0.01->27.5 (+27.49); a7cc231eb7a543f1ae22cb113ebe3029 55->275 (+220); a89f47486ce34e67ba8d795bfcc2d6c2 0.05->275 (+274.95). Every change is an increase, so the smallest change is the same whether measured by signed value or by size. There was no tie, so the spend tie-break was not needed."
+  },
+  "passed": true,
+  "case": "speed-before-and-after-reboot"
+}

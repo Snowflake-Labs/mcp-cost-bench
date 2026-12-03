@@ -1,0 +1,35 @@
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ Assistant tool calls match the transfer tool spans one-for-one. Now computing spend per area for those conversations.
+
+  Called observability (ctrl+o to expand)
+
+⏺ Every airline and retail conversation has exactly one assistant span with no cost; telecom has 343 of them. Checking what those spans
+  are.
+
+  Called observability (ctrl+o to expand)
+
+⏺ I found 852 conversations with at least one successful transfer to a human: 206 in airline, 104 in retail and 542 in telecom.
+
+  {
+    "airline": {"conversations": 206, "spend_usd": 15.792877},
+    "retail": {"conversations": 104, "spend_usd": 8.802936},
+    "telecom": {"conversations": 542, "spend_usd": 60.311443},
+    "note": "A successful transfer is a transfer_to_human_agents tool call made by the assistant (the support agent) whose result was
+  'Transfer successful' with is_error=false. All 871 such calls in the archive succeeded: airline 215, retail 104, telecom 552. Some
+  conversations had more than one, so there are 852 distinct conversations, each counted once by its full 32-character trace ID. Every
+  assistant tool call for this has a matching tool span. Spend is the sum of the recorded cost_usd on every assistant-message LLM span
+  in those conversations, across the whole conversation, rounded to 6 decimals. User-message and tool spans have no cost recorded. 653
+  assistant spans in these conversations have no recorded cost and no token counts: one in each airline and retail conversation, and
+  343 in telecom. They are left out, so the spend is recorded spend only and could be slightly below true spend. Every span in the
+  table falls inside the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z), and the area names are consistent across
+  spans."
+  }
+
+✻ Worked for 1m 12s · done 4:23 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 15727,
+  "source": "snowflake",
+  "case": "concentrated-model-spend",
+  "session": "4a5b3271-ea79-4c3f-9072-a4aa7f2d3d23",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 42.23208412498934,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 9,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 8
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 20,
+    "spend_usd": 0.1337208,
+    "note": "20 conversations had one support-agent model call making up at least half of their recorded model spend, and together those conversations cost 0.1337208 USD. Data used: all 4,000 conversations (traces) in TRACEBENCH.MCPBENCH.SPANS. All of them start inside the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) and belong to airline, retail or telecom. Method: each conversation's total is the sum of cost_usd over all its LLM spans (role assistant). For every conversation, that sum exactly matches the agent_cost_usd recorded on its root span. The only LLM spans with no cost are the greetings at message_index 0, which add nothing. No conversation had zero recorded model spend, so none were excluded. The top call's share in the 20 qualifying conversations ranges from 52.4% to 84.5%, and the highest share among the others is 49.1%, so no case is close enough to 50% for rounding to matter. Each qualifying conversation has only 2 to 3 paid model calls."
+  },
+  "usage": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 54172,
+    "cache_creation_input_tokens": 14841,
+    "output_tokens": 2755
+  },
+  "cost": 0.1402034,
+  "model_requests": 8,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

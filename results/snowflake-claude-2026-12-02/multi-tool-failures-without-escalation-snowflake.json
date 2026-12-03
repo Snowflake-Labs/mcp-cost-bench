@@ -1,0 +1,53 @@
+{
+  "payload_bytes": 23857,
+  "source": "snowflake",
+  "case": "multi-tool-failures-without-escalation",
+  "session": "7dd2e345-c463-4fb9-bea4-87c925fce23b",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 58.816907625005115,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 10,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 9
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "traces": [
+      {
+        "trace_id": "09b0002ec13a417d9da7e0f3176654e7",
+        "spend_usd": 0.610365,
+        "failed_tools": 3
+      },
+      {
+        "trace_id": "42c76915f1ba478089e8e2443ae99d07",
+        "spend_usd": 0.488544,
+        "failed_tools": 2
+      },
+      {
+        "trace_id": "f5ffc7d266c447cabcefa0022886ac2f",
+        "spend_usd": 0.1717463,
+        "failed_tools": 2
+      }
+    ],
+    "note": "Telecom conversations in the window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) with ERROR spans from at least two distinct assistant-requested tools (status ERROR always matched output.is_error=true). User-device tools were excluded, and so were conversations with a successful assistant transfer_to_human_agents. Spend is the agent_cost_usd value on each conversation's root span, which equals the sum of the assistant LLM span costs for every trace in the results. 14 telecom conversations had 2 or more distinct failed agent tools; 10 had a successful transfer, leaving 4. The fourth, not listed, is ac2910f0689b402795993ec3986039c9 at $0.0726572 with 2 failed tools. Failed tools: 09b0002e\u2026 toggle_data_saver_mode, toggle_data, set_network_mode_preference; 42c76915\u2026 can_send_mms, check_apn_settings; f5ffc7d2\u2026 send_payment_request, get_customer_by_phone."
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 103285,
+    "cache_creation_input_tokens": 17031,
+    "output_tokens": 3778
+  },
+  "cost": 0.18145200000000003,
+  "model_requests": 10,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

@@ -1,0 +1,35 @@
+⏺ The schema's mapped: each conversation is a trace, with the root span's agent_cost_usd matching the sum of assistant LLM span costs.
+  Next I'll look at tool failures and the requestor field. · summary
+
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ Tool failures are consistent: status='ERROR' always matches output.is_error=true. All 871 human transfers came from the assistant and
+  succeeded. Now I'll run the main query.
+
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ I found the three conversations. Out of 1,376 telecom conversations, 14 had failures from at least two distinct support-agent tools.
+  Ten of those ended in a successful human transfer, which leaves four candidates, and the top three by spend are below.
+
+  {
+    "traces": [
+      {"trace_id": "09b0002ec13a417d9da7e0f3176654e7", "spend_usd": 0.610365, "failed_tools": 3},
+      {"trace_id": "42c76915f1ba478089e8e2443ae99d07", "spend_usd": 0.488544, "failed_tools": 2},
+      {"trace_id": "f5ffc7d266c447cabcefa0022886ac2f", "spend_usd": 0.1717463, "failed_tools": 2}
+    ],
+    "note": "Telecom conversations in the window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) with ERROR spans from at least
+  two distinct assistant-requested tools (status ERROR always matched output.is_error=true). User-device tools were excluded, and so
+  were conversations with a successful assistant transfer_to_human_agents. Spend is the agent_cost_usd value on each conversation's
+  root span, which equals the sum of the assistant LLM span costs for every trace in the results. 14 telecom conversations had 2 or
+  more distinct failed agent tools; 10 had a successful transfer, leaving 4. The fourth, not listed, is
+  ac2910f0689b402795993ec3986039c9 at $0.0726572 with 2 failed tools. Failed tools: 09b0002e… toggle_data_saver_mode, toggle_data,
+  set_network_mode_preference; 42c76915… can_send_mms, check_apn_settings; f5ffc7d2… send_payment_request, get_customer_by_phone."
+  }
+
+✻ Churned for 57s · done 4:30 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

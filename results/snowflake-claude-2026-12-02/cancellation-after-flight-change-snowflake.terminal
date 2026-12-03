@@ -1,0 +1,35 @@
+
+⏺ 12 pairs found. Quick robustness check: input/output reservation ID mismatches and any same-reservation pairs where the order was
+  reversed.
+
+  Called observability (ctrl+o to expand)
+
+⏺ I found 12 airline conversations where the support agent changed a reservation's flights and later cancelled that same reservation,
+  both successfully. That's 12 distinct conversation–reservation pairs, with $8,122 credited in total.
+
+  {"conversations":12,"reservations":12,"credited_usd":8122,"note":"Window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z)
+  applied; all 800 airline traces fall inside it. A call counted as successful only if its span status was OK, is_error was false and
+  it returned a valid reservation record. Events were ordered by message_index. Each pair uses the first successful cancel_reservation
+  after that reservation's first successful update_reservation_flights. Credit is the sum of the absolute negative payment_history
+  amounts in that cancellation's output. 11 pairs are reservation XEHM4B at 584 USD each (traces 0a6428292bd9490a978dc2a4a6823e28,
+  1236f61b84e2472981f44d213df62fb4, 1835974236d5491eb367f35218f834f5, 2db4af5b6a0a4024afb1bd005a76e640,
+  36c6e836c28c4e9e82a3496f4b6f6639, 564ee296aec24d01834b124acb9af3be, 7812ec3c1e2b4d82a3b18d2383eae7ee,
+  803887dd8e4644c394742c6660d8c55b, bd7b84fae7b7464989292933836272b0, c25240150a7947e2901898cbe1181f2d,
+  db5a5a7cc52a48aa8abe1544005f7cdd). 1 pair is reservation YAX4DR at 1698 USD (trace 2ff34e774f8546068d6353a082be41c1). In every pair
+  the only negative entries are the cancellation refunds; none of the flight changes added a refund. No reservation was cancelled
+  before it was changed, and no reservation IDs differed between input and output."}
+
+  - Each reservation counts once per conversation: a pair uses only the first successful cancellation that came after that
+    reservation's first successful flight change.
+  - Credit amount: this is the sum of the negative entries in that cancellation's payment history, as you specified. In every pair
+    those entries are just the cancellation refunds, so there was no double counting.
+  - Consistency checks: all spans fall inside the archive window. No reservation was cancelled before it was changed, and no
+    reservation IDs differed between a call's input and its output.
+
+✻ Churned for 1m 20s · done 4:24 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

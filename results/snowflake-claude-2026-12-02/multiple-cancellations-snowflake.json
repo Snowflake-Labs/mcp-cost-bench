@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 39675,
+  "source": "snowflake",
+  "case": "multiple-cancellations",
+  "session": "72402b62-7cdb-48d1-8567-fb62ca1b456b",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 73.88089258299442,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 12,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 11
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 53,
+    "credited_usd": 387265,
+    "most_expensive_trace_id": "0a6428292bd9490a978dc2a4a6823e28",
+    "note": "Airline conversations (domain=airline, within the archive window) with successful cancel_reservation calls (status OK, is_error=false, returned reservation status 'cancelled') covering at least 2 different reservation IDs. All 306 cancel_reservation calls in the data succeeded. For each reservation, the credit is the sum of the absolute negative payment-history amounts from its first successful cancellation (earliest start_time). Some reservations, such as XEHM4B, have more than one negative entry, and all of them were counted. Spend is the conversation-level agent_cost_usd, which equals the sum of the conversation's per-message model costs. The highest-spend conversation recorded about $1.1215."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 161295,
+    "cache_creation_input_tokens": 30184,
+    "output_tokens": 5013
+  },
+  "cost": 0.28352700000000003,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

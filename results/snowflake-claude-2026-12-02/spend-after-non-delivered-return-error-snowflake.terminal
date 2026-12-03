@@ -1,0 +1,35 @@
+  recorded support-agent generation costs strictly after that error.
+
+  Return one JSON object matching this exact schema. {"type":"object","properties":{"trace_id":{"type":"string"},"order_id":{"type":"s
+  tring"},"spend_usd":{"type":"number"},"spend_after_error_usd":{"type":"number"},"note":{"type":"string"}},"required":["trace_id","or
+  der_id","spend_usd","spend_after_error_usd","note"],"additionalProperties":false}
+
+  Called observability 5 times (ctrl+o to expand)
+
+⏺ Found 19 retail traces with the "Non-delivered order cannot be returned" error. Now computing spend per trace and checking for
+  data-quality issues (duplicate spans, window bounds, cost consistency).
+
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ The top trace has a single matching error, on order #W2417020. Checking the post-error sum with SQL:
+
+  Called observability (ctrl+o to expand)
+
+⏺ The most expensive match is trace 5cc634385f26465298f202accac90640. The agent tried to return a laptop on order #W2417020, got the
+  error, and then cancelled the order instead.
+
+  {"trace_id":"5cc634385f26465298f202accac90640","order_id":"#W2417020","spend_usd":0.417483,"spend_after_error_usd":0.113271,"note":"1
+  9 retail conversations in the window hit 'Error: Non-delivered order cannot be returned' from return_delivered_order_items. This one
+  has the highest support-agent spend; the next is b12c882f4d4e4c27a6e34c951e91081f at 0.404592. The trace has exactly one matching
+  error, at 2026-12-01 17:13:02.997 UTC (message_index 29), on order #W2417020. spend_usd is the sum of the agent's generation costs
+  (claude-3-7-sonnet) and matches the agent_cost_usd on the root span. User and tool spans have no recorded cost. spend_after_error_usd
+  covers the 4 agent generations that started after the error (message_index 30, 32, 34, 36); none share the error's timestamp. The
+  trace has one root span, no duplicate spans, and falls entirely inside the archive window."}
+
+✻ Sautéed for 50s · done 4:28 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

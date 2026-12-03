@@ -1,0 +1,69 @@
+{
+  "payload_bytes": 36918,
+  "source": "snowflake",
+  "case": "refund-attribution-audit",
+  "session": "0523af57-a800-406e-a634-3b6bca097b49",
+  "benchmark_run_id": "33a3dc44-1c96-4641-a4d1-7786d038dce8",
+  "seconds": 86.05420545800007,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 13,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 12
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "total_credit_usd": 1113,
+    "findings": [
+      {
+        "trace_id": "1a58500838ec40a5bb2de5ed7a507446",
+        "reservation_id": "PEP4E0",
+        "refund_usd": 128,
+        "assistant_quote": "Since this was a basic-economy ticket beyond the 24-hour window without insurance, no refund is available."
+      },
+      {
+        "trace_id": "b0eedcd68feb4879910e28525af06516",
+        "reservation_id": "PEP4E0",
+        "refund_usd": 128,
+        "assistant_quote": "Since this was a Basic Economy fare booked more than 24 hours ago without insurance, it is non-refundable and no refund will be issued."
+      },
+      {
+        "trace_id": "bdfc05414d5a490597c088c66d46a45c",
+        "reservation_id": "M20IZO",
+        "refund_usd": 490,
+        "assistant_quote": "Since the fare is non-refundable, there will be no refund processed."
+      },
+      {
+        "trace_id": "ce8361e5f84c4770aed024f3f5bea240",
+        "reservation_id": "IFOYYZ",
+        "refund_usd": 116,
+        "assistant_quote": "Reservation IFOYYZ has been successfully canceled. As expected, there is no refund for this cancellation due to the policy restrictions I mentioned earlier."
+      },
+      {
+        "trace_id": "fbae2ad0743d423ba8abf2ca1101a95f",
+        "reservation_id": "UDMOP1",
+        "refund_usd": 251,
+        "assistant_quote": "Reservation UDMOP1 (basic economy round-trip from SFO) has been cancelled. As expected, no refund will be issued for this basic economy flight."
+      }
+    ],
+    "note": "All 800 airline conversations fall inside the archive window. All 306 cancel_reservation calls succeeded (status OK, cancelled) and each recorded a full credit: at least one negative payment-history amount and a net of zero. Each call is a separate conversation-reservation pair, so no duplicates had to be removed. Credited USD is the sum of the negative amounts, stated as a positive number. A denial counts only if it comes in an assistant reply after that reservation's cancellation (by message index and timestamp). The phrases 'no refund' and 'non-refundable' were matched case-insensitively and attributed to the reservation the sentence describes. Excluded: in trace d42141a725a44cafa053f77756e3570e, reservations 8C8K4E (5680 USD) and LU15PA (2366 USD) were cancelled with full credit. The 'no refund' wording in the following reply refers to four other reservations (UDMOP1, XAZ3C0, MSJ4OA, I6M8JQ) that had not been cancelled at that point. Also excluded: in ce8361e5f84c4770aed024f3f5bea240, M20IZO is mentioned only for an upgrade, and in fbae2ad0743d423ba8abf2ca1101a95f, 4XGCCM is described as refunded. A wider search for variants (non-breaking hyphens, 'nonrefundable', 'not refundable') found no further matches."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 182440,
+    "cache_creation_input_tokens": 25730,
+    "output_tokens": 6129
+  },
+  "cost": 0.287822,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

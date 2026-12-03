@@ -1,0 +1,27 @@
+{
+  "snowflake": {
+    "spend": 1.7435771999999998,
+    "tokens": 2.07651,
+    "calls": 183,
+    "mb": 0.774757,
+    "seconds": 32.87260329150013,
+    "correct": 20
+  },
+  "upstream": {
+    "agent": "codex",
+    "models": [
+      "gpt-6.2-sol"
+    ],
+    "code_mode": "on",
+    "source": "snowflake",
+    "correct": 20,
+    "attempts": 20,
+    "model_tokens": 2076510,
+    "model_spend_usd": 1.7435771999999998,
+    "spend_per_correct_usd": 0.08717886,
+    "mcp_calls": 183,
+    "mcp_response_bytes": 774757,
+    "median_seconds": 32.87260329150013
+  },
+  "isolation_passed": true
+}

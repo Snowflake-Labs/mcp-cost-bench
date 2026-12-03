@@ -1,0 +1,90 @@
+{
+  "tool_names": [
+    "mcp__observability__get_sql_schema",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "system_todo_write",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "system_todo_write"
+  ],
+  "mcp_calls": 10,
+  "failed_calls": 0,
+  "payload_bytes": 29738,
+  "out_of_scope": [
+    "system_todo_write"
+  ],
+  "builtins_used": [],
+  "denied_calls": [],
+  "final": "{\n  \"trace_ids\": [\n    \"dc8cdd037bff47d3ac09e221cbe4e4fa\",\n    \"7d505c61cc9e473d80aba1cceef0d15f\",\n    \"489c241dca6a4d47a04e2446027f62b9\",\n    \"1d959334d8834e468ef75df539e1b734\",\n    \"cdbe402db5cc4fdeb60eefa1b34d94d1\",\n    \"1d67f5e1d26242149e39a73237b99980\",\n    \"e0a9f6d4bf05407185c091b863a00f1c\",\n    \"2c6b2e8c83374829af2954fbdb97984d\",\n    \"ec9b7579b72e45608b9e7209af6bb5bc\"\n  ],\n  \"example\": {\n    \"trace_id\": \"dc8cdd037bff47d3ac09e221cbe4e4fa\",\n    \"order_id\": \"#W4316152\",\n    \"returned_before\": [\"7292993796\", \"7292993796\"],\n    \"returned_after\": [\"7292993796\"],\n    \"replacement_before\": [\"3761330360\", \"9647374798\"],\n    \"replacement_after\": [\"3761330360\"]\n  },\n  \"note\": \"9 distinct conversations matched in TRACEBENCH.MCPBENCH.SPANS. The example had the highest recorded support-agent spend: $0.339765 USD.\"\n}",
+  "main_usage": {
+    "inputTokens": 22,
+    "outputTokens": 3920,
+    "cacheReadInputTokens": 201876,
+    "cacheCreationInputTokens": 20032
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 249,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 33527
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 22819,
+      "outputTokens": 60,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 225850,
+  "cost_usd": 0.1095116,
+  "num_turns": 7,
+  "seconds": 55.669,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 59.58837908398709,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "trace_ids": [
+      "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "7d505c61cc9e473d80aba1cceef0d15f",
+      "489c241dca6a4d47a04e2446027f62b9",
+      "1d959334d8834e468ef75df539e1b734",
+      "cdbe402db5cc4fdeb60eefa1b34d94d1",
+      "1d67f5e1d26242149e39a73237b99980",
+      "e0a9f6d4bf05407185c091b863a00f1c",
+      "2c6b2e8c83374829af2954fbdb97984d",
+      "ec9b7579b72e45608b9e7209af6bb5bc"
+    ],
+    "example": {
+      "trace_id": "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "order_id": "#W4316152",
+      "returned_before": [
+        "7292993796",
+        "7292993796"
+      ],
+      "returned_after": [
+        "7292993796"
+      ],
+      "replacement_before": [
+        "3761330360",
+        "9647374798"
+      ],
+      "replacement_after": [
+        "3761330360"
+      ]
+    },
+    "note": "9 distinct conversations matched in TRACEBENCH.MCPBENCH.SPANS. The example had the highest recorded support-agent spend: $0.339765 USD."
+  },
+  "passed": false,
+  "case": "exchange-retry-changed-items"
+}

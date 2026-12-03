@@ -1,0 +1,12 @@
+.env
+.venv/
+vendor/
+tools/
+data/
+node_modules/
+__pycache__/
+.idea/
+# Sandbox HOME and working directory of each run: never published
+results/*/home/
+results/*/agent-workdir/
+results/*/runs/agent-workdir/

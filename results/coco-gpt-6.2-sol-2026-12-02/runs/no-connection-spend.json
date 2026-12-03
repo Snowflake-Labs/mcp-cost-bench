@@ -1,0 +1,47 @@
+{
+  "tool_names": [
+    "skill",
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 3,
+  "failed_calls": 0,
+  "payload_bytes": 3082,
+  "out_of_scope": [],
+  "builtins_used": [
+    "skill"
+  ],
+  "denied_calls": [],
+  "final": "{\n  \"conversations\": 400,\n  \"spend_usd\": 49.6701488,\n  \"note\": \"Counted each matching telecom conversation once, even if it later recovered. Spend includes all recorded support-agent costs across those conversations in TRACEBENCH.MCPBENCH.SPANS.\"\n}",
+  "main_usage": {
+    "inputTokens": 10,
+    "outputTokens": 1023,
+    "cacheReadInputTokens": 170034,
+    "cacheCreationInputTokens": 7660
+  },
+  "side_usage": {
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 4124,
+      "outputTokens": 24,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 178727,
+  "cost_usd": 0.046403400000000004,
+  "num_turns": 5,
+  "seconds": 24.471,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 28.951838000008138,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "conversations": 400,
+    "spend_usd": 49.6701488,
+    "note": "Counted each matching telecom conversation once, even if it later recovered. Spend includes all recorded support-agent costs across those conversations in TRACEBENCH.MCPBENCH.SPANS."
+  },
+  "passed": false,
+  "case": "no-connection-spend"
+}

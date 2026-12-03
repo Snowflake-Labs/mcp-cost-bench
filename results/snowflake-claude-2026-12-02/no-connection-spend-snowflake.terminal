@@ -1,0 +1,35 @@
+
+⏺ The conversation-level attributes:agent_cost_usd field also holds the spend. Before choosing which source to use, I'm checking it
+  against the per-message LLM costs for the matching conversations.
+
+  Called observability 4 times (ctrl+o to expand)
+
+⏺ Some of the 179 traces share the same task_id and trial (131 unique pairs), so I'm checking whether they're duplicate logs or
+  separate runs.
+
+  Called observability (ctrl+o to expand)
+
+⏺ I found 179 telecom conversations where a speed test run by the support agent returned "Speed test failed: No Connection." The
+  support agent spent $18.383167 across those whole conversations.
+
+  - How I matched them: I counted run_speed_test spans with attributes:requestor = 'assistant' and output exactly "Speed test failed:
+    No Connection." Spans where the customer ran the test are excluded. That leaves 179 unique traces, all in the telecom domain and
+    all inside the archive window. Each is counted once, including those where a later speed test came back fine.
+  - Spend: I took the per-conversation agent_cost_usd and checked it against the summed costs of the support agent's messages. The two
+    agree exactly for all 179 conversations, and none of them has missing message costs.
+  - Possible duplicates: Several conversations share a task_id and trial number (131 unique pairs across 179 traces). They have
+    different trace IDs, start times, models and costs, so I treated them as separate conversations.
+
+  {"conversations": 179, "spend_usd": 18.383167, "note": "Counted 179 telecom conversations where a speed test run by the support agent
+  returned exactly 'Speed test failed: No Connection.' Each is counted once, including ones that later recovered. Tests run by the
+  customer are excluded. All 179 are inside the archive window. Spend is the support agent's recorded cost over the whole of each
+  conversation, summed (18.3831668 USD). The per-conversation total matches the summed message costs for all 179, and none has missing
+  costs. Conversations that share a task_id and trial are separate runs (different models, times and costs), so each was counted."}
+
+✻ Cooked for 1m 19s · done 4:18 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

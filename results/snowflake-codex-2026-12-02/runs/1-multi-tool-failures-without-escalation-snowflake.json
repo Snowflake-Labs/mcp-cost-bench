@@ -1,0 +1,106 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "multi-tool-failures-without-escalation",
+  "codexSessionId": "01a238b7-b583-73b1-ae44-980bbcb397f8",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFind the three most expensive telecom conversations with recorded failures from at least two distinct support-agent tools and no successful human transfer by the support agent. List the trace IDs in descending order of recorded support-agent spend, with each spend and the number of distinct failed tools.",
+  "answer": {
+    "traces": [
+      {
+        "trace_id": "09b0002ec13a417d9da7e0f3176654e7",
+        "spend_usd": 0.610365,
+        "failed_tools": 3
+      },
+      {
+        "trace_id": "42c76915f1ba478089e8e2443ae99d07",
+        "spend_usd": 0.488544,
+        "failed_tools": 2
+      },
+      {
+        "trace_id": "f5ffc7d266c447cabcefa0022886ac2f",
+        "spend_usd": 0.1717463,
+        "failed_tools": 2
+      }
+    ],
+    "note": ""
+  },
+  "final": "{\n  \"traces\": [\n    {\"trace_id\":\"09b0002ec13a417d9da7e0f3176654e7\",\"spend_usd\":0.610365,\"failed_tools\":3},\n    {\"trace_id\":\"42c76915f1ba478089e8e2443ae99d07\",\"spend_usd\":0.488544,\"failed_tools\":2},\n    {\"trace_id\":\"f5ffc7d266c447cabcefa0022886ac2f\",\"spend_usd\":0.1717463,\"failed_tools\":2}\n  ]\n  ,\n  \"note\": \"\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.0712488,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-02T21:44:53.140204+00:00",
+  "seconds": 29.850762166985078,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 10,
+  "mcpResponseBytes": 19875,
+  "usage": {
+    "input_tokens": 83308,
+    "cached_input_tokens": 65673,
+    "cache_write_input_tokens": 17623,
+    "output_tokens": 2060,
+    "reasoning_output_tokens": 332
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

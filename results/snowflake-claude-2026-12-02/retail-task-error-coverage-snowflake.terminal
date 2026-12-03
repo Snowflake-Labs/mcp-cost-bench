@@ -1,0 +1,35 @@
+
+⏺ Retail has 1,824 conversations but only 456 distinct task/trial pairs, which is exactly 4 per pair. Before counting, I'm checking
+  whether these are duplicate ingestions or real separate runs.
+
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ Got it—these are 1,824 separate retail conversations, each run by one of four agent models. Running the final count now. · summary
+
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ 83 of the 114 retail tasks had at least one conversation where a support-agent tool call errored. That covers 446 conversations, with
+  $48.947225 in recorded agent spend.
+
+  - How errors were counted: I counted tool spans with status ERROR where the requestor was the assistant (the support agent). The
+    error flag in the output and the error message always agreed with that status. Each conversation is counted once, however many
+    tools failed in it.
+  - Scope: all 1,824 retail conversations start inside the archive window. The 4 conversations per task and trial are separate runs by
+    four different agent models, so I counted them all.
+  - Spend: this is the sum of each conversation's recorded agent cost. That figure matches the sum of the recorded costs of its model
+    calls. Some model calls have no cost recorded, so they add nothing to the total.
+
+  {"tasks":83,"conversations":446,"spend_usd":48.947225,"note":"Retail conversations in the window [2026-12-01T12:49:34.925Z,
+  2026-12-01T21:12:54.384Z): 1824 conversations across 114 tasks. A conversation counts if it has at least one tool span with status
+  ERROR and requestor=assistant (the support agent); each conversation is counted once however many tools errored. 446 conversations
+  qualify, covering 83 distinct task_ids. Spend is the sum of the root span's agent_cost_usd for those 446 conversations (48.9472254
+  USD, rounded), which matches the sum of their recorded LLM-span cost_usd. Some model calls have no recorded cost and add nothing.
+  Each task/trial was run by 4 different agent models; all runs count as separate conversations."}
+
+✻ Sautéed for 1m 12s · done 4:21 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

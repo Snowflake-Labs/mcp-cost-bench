@@ -1,0 +1,55 @@
+{
+  "tool_names": [
+    "mcp__observability__get_sql_schema",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql",
+    "mcp__observability__query_sql"
+  ],
+  "mcp_calls": 7,
+  "failed_calls": 0,
+  "payload_bytes": 39481,
+  "out_of_scope": [],
+  "builtins_used": [],
+  "denied_calls": [],
+  "final": "{\n  \"conversations\": 112,\n  \"additional_lookups\": 143,\n  \"spend_usd\": 31.5098223,\n  \"note\": \"112 of 1,824 retail conversations (6.14%) had a repeat successful lookup in TRACEBENCH.MCPBENCH.SPANS. Failed lookups were excluded. Spend is the total recorded support-agent cost for those 112 conversations, not just the cost of the repeat lookups.\"\n}",
+  "main_usage": {
+    "inputTokens": 10,
+    "outputTokens": 2039,
+    "cacheReadInputTokens": 86491,
+    "cacheCreationInputTokens": 20013
+  },
+  "side_usage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 180,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 33287
+    },
+    "cygnal-qwen3-8b-032026": {
+      "inputTokens": 21762,
+      "outputTokens": 42,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+    }
+  },
+  "model_tokens": 108553,
+  "cost_usd": 0.07909160000000001,
+  "num_turns": 5,
+  "seconds": 31.803,
+  "is_error": false,
+  "token_leak": false,
+  "wall_seconds": 36.09300383302616,
+  "status": 0,
+  "timed_out": false,
+  "answer": {
+    "conversations": 112,
+    "additional_lookups": 143,
+    "spend_usd": 31.5098223,
+    "note": "112 of 1,824 retail conversations (6.14%) had a repeat successful lookup in TRACEBENCH.MCPBENCH.SPANS. Failed lookups were excluded. Spend is the total recorded support-agent cost for those 112 conversations, not just the cost of the repeat lookups."
+  },
+  "passed": true,
+  "case": "redundant-retail-order-lookups"
+}
