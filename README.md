@@ -13,7 +13,7 @@ the harness, questions, answer key, scorer and pinned agent CLIs unchanged, so r
 
 20 questions over 4,000 τ²-bench traces (133,062 spans). Each is answered by an agent with only the MCP tools. The
 score is **spend per correct answer**: tokens at fixed scorer rates (Claude Opus: $4 in, $0.20 cache read, $5 cache write,
-$20 out per million; GPT-6.2 Sol: $2, $0.10, $2.50, $10), not Snowflake credit billing.
+$20 out per million; GPT-6.2 Sol: $2, $0.10, $2.50, $10), token cost only for every platform. Backend costs (warehouse compute, storage, hosting) are not included for any platform, including Snowflake. For reference, the Small warehouse that served the Claude Code run metered 1.88 credits in that run's hour, with about 30 seconds of query execution; this is not part of the score.
 
 ## Results (run 2026-12-02)
 
