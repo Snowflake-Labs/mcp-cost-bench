@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 178303,
+  "source": "snowflake",
+  "case": "no-connection-spend",
+  "session": "86c8de1d-594f-404c-9ad6-a28eb141ff6e",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 98.03343595800106,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 12,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 11
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 179,
+    "spend_usd": 18.3831668,
+    "note": "Only speed tests run by the support agent (requestor=assistant) with output exactly 'Speed test failed: No Connection.' were counted; tests run by the customer side were excluded. Each conversation (original full 32-character trace ID) is counted once, including ones that later recovered. All 179 fall within the archive window (13:07:30 to 16:18:22 UTC). Spend is the support agent's recorded cost over all spans in those conversations and matches each conversation's recorded agent cost exactly. Repeated task/trial pairs are separate runs and were counted separately. No requested result was unavailable."
+  },
+  "usage": {
+    "input_tokens": 28,
+    "cache_read_input_tokens": 190287,
+    "cache_creation_input_tokens": 28237,
+    "output_tokens": 6223
+  },
+  "cost": 0.3038144,
+  "model_requests": 14,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

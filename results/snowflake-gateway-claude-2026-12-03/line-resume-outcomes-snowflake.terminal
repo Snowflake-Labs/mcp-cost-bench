@@ -1,0 +1,35 @@
+
+  {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c0576486a97b91e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e05304339889cff19b9da41d5"
+    },
+    "note": "12 telecom conversations in the window had a resume_line call fail with 'Error: Line must be suspended to resume'. Each
+  had exactly one such failure: 10 on line L1002 and 2 on L1001, all for customer C1001. No conversation successfully resumed the same
+  line after its failure. Two conversations (245b66b355144b669028cf4fd83caf37 and 845039794f7341dfbecd5f460fcdf33c) did resume L1002
+  successfully, but before the failure, which is likely why the line was already active; neither counts as recovered. Escalated means a
+  transfer_to_human_agents call with status OK ('Transfer successful') came after the failure. Unresolved conversations:
+  a885fa0e05304339889cff19b9da41d5, 3593d3e10f0042a48082e24b49d10bc4, 40e01ef1951d49c1a9e1e721b111ad54. Spend is the root span's
+  agent_cost_usd, which matched the sum of cost_usd on the support agent's LLM spans for every conversation; the 12 together total
+  1.3202824 USD. Each conversation except 3593d3e10f0042a48082e24b49d10bc4 and 47f4356754f9491e9232939ae88cff8d has one support-agent
+  LLM span with no recorded cost or tokens, and it adds nothing to spend."
+  }
+
+✻ Worked for 1m 29s · done 1:31 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

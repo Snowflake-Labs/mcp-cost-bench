@@ -1,0 +1,77 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "cancellation-after-flight-change",
+  "codexSessionId": "01a23d22-c8ac-7100-afb4-b6889aad454f",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nIn how many airline conversations did the support agent successfully change a reservation's flights and later cancel that same reservation successfully? Give the conversation count, the number of distinct conversation\u2013reservation pairs, and the total USD credited. For each qualifying pair, sum the absolute negative payment-history amounts from its first successful cancellation after a flight change.",
+  "answer": {
+    "conversations": 12,
+    "reservations": 12,
+    "credited_usd": 8122,
+    "note": "All 12 qualifying flight updates changed the cabin on the existing itinerary. Credits use the negative payment-history amounts from each pair\u2019s first subsequent successful cancellation."
+  },
+  "final": "{\n  \"conversations\": 12,\n  \"reservations\": 12,\n  \"credited_usd\": 8122,\n  \"note\": \"All 12 qualifying flight updates changed the cabin on the existing itinerary. Credits use the negative payment-history amounts from each pair\u2019s first subsequent successful cancellation.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.10607860000000001,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:20:19.241230+00:00",
+  "seconds": 38.202650374994846,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 7,
+  "mcpResponseBytes": 41929,
+  "usage": {
+    "input_tokens": 109006,
+    "cached_input_tokens": 81971,
+    "cache_write_input_tokens": 27023,
+    "output_tokens": 3030,
+    "reasoning_output_tokens": 599
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

@@ -1,0 +1,35 @@
+
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ Here are the top three of the four telecom conversations that qualify.
+
+  {"traces":[{"trace_id":"09b0002ec13a417d9da7e0f3176654e7","spend_usd":0.610365,"failed_tools":3},{"trace_id":"42c76915f1ba478089e8e24
+  43ae99d07","spend_usd":0.488544,"failed_tools":2},{"trace_id":"f5ffc7d266c447cabcefa0022886ac2f","spend_usd":0.1717463,"failed_tools"
+  :2}],"note":"Source: TRACEBENCH.MCPBENCH.GATEWAY_SPANS. All 133,062 spans (4,000 conversations) fall inside
+  [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z); no duplicate spans; all trace IDs are full 32-character IDs. Domain comes from
+  the root invoke_agent span. Spend is the root span's agent_cost_usd, which matches the sum of cost_usd on the conversation's chat
+  (LLM) spans. Some chat spans have no recorded cost and add nothing. Failed tools counts distinct gen_ai.tool.name values on
+  execute_tool spans with requestor=assistant and STATUS_CODE_ERROR (always matches is_error=true). Telecom tool calls made by the
+  simulated user are left out; none of them failed. A successful human transfer is a transfer_to_human_agents call by the support agent
+  with STATUS_CODE_OK ('Transfer successful'); these conversations have none. Only 4 telecom conversations qualify; the fourth is
+  ac2910f0689b402795993ec3986039c9 ($0.0726572, 2 failed tools). The two highest-spend telecom conversations with 2+ failed tools
+  (80a802fc..., $0.843; a422f252..., $0.782) are left out because they were transferred to a human. Failures in the first two results
+  are 'Tool ... not found' errors; the third has an argument error on get_customer_by_phone and a 'bill already awaiting payment' error
+  on send_payment_request."}
+
+  - Fourth match: ac2910f0689b402795993ec3986039c9 also qualifies but spent less ($0.0726572, 2 failed tools).
+  - Left out because of a transfer: the two most expensive telecom conversations with two or more failed tools (80a802fc… at $0.843 and
+    a422f252… at $0.782) were handed off to a human successfully.
+  - What failed: in the first two results, the failures are the agent calling tools that don't exist for it ("Tool … not found"). The
+    third result has two different failures: a wrong argument passed to get_customer_by_phone, and a "bill already awaiting payment"
+    error from send_payment_request.
+  - User tool calls: I didn't count tool calls made by the simulated customer, which only happen in telecom. None of them failed, so
+    this doesn't change the result.
+
+✻ Crunched for 1m 29s · done 1:53 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

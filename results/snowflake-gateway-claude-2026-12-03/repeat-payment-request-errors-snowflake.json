@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 39394,
+  "source": "snowflake",
+  "case": "repeat-payment-request-errors",
+  "session": "1ce983a6-c1cf-48a8-8bca-ca4b3a79e285",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 92.01511025000946,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 16,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 15
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 11,
+    "bills": 11,
+    "spend_usd": 1.4272478,
+    "note": "Payment requests are the agent's send_payment_request tool spans in the telecom area, grouped by trace ID and the bill_id input. A trace and bill count when there are at least 2 requests and at least 1 has status STATUS_CODE_ERROR. All 4000 traces fall inside the archive window. Matching pairs: B1003 in 9 traces and B1002 in 2. Every error on these bills was 'A bill is already awaiting payment for this customer'. Spend is the sum of recorded cost_usd on the agent's chat spans in those traces, which equals the root agent_cost_usd. Each trace has one greeting chat span with no recorded cost, so it adds nothing. Trace IDs: 0573f8b1f819495ca2694249031d85ab, 32e8727e570044d4be13e878ff654cd6, 404f156dc1a0410990a9fe5b41c976b5, 545c0b84665042a9bcd86cca340f9bee, 5521f23166ef448994dd8167976c74b9, 8a230db363a0422abe0a4efa3d7dc6ce, 8fdff47c0576486a97b91e8bd5e4fc92, 94d795b98d8e40d6a86cdc412de1b5d1, 99c27d1685b445f1901c3fa7f9e81b07, a72fb28c1ddb4f9196f865581f37b647, f5ffc7d266c447cabcefa0022886ac2f. Failed requests with invalid or missing bill IDs (empty, dummy, abc, 67890) were made only once per trace, so none qualify."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 202821,
+    "cache_creation_input_tokens": 27421,
+    "output_tokens": 6652
+  },
+  "cost": 0.31081319999999996,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

@@ -37,7 +37,7 @@
  def question_prompt(source, fixture, question):
 -    if source == "braintrust":
 +    if source == "snowflake":
-+        location = "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS."
++        location = os.environ.get("TAU2_SNOWFLAKE_LOCATION", "The support data is in the Snowflake table TRACEBENCH.MCPBENCH.SPANS.")
 +    elif source == "braintrust":
          location = f"The support data is in Braintrust project {fixture['projectId']}."
      elif source == "langfuse":

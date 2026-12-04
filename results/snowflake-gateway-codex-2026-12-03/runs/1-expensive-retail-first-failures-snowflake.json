@@ -1,0 +1,106 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "expensive-retail-first-failures",
+  "codexSessionId": "01a23d24-5689-7763-93aa-7c90e2c4036e",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 6,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nWhich retail tools account for the most recorded support-agent spend when they are the first tool to fail in a conversation? Assign each conversation with a recorded support-agent tool error to its first failed tool. Give the three tools with the largest total spend, in descending order, with their conversation counts and spend.",
+  "answer": {
+    "tools": [
+      {
+        "tool": "find_user_id_by_email",
+        "conversations": 109,
+        "spend_usd": 17.7808248
+      },
+      {
+        "tool": "exchange_delivered_order_items",
+        "conversations": 96,
+        "spend_usd": 10.5340937
+      },
+      {
+        "tool": "return_delivered_order_items",
+        "conversations": 62,
+        "spend_usd": 7.4038911
+      }
+    ],
+    "note": "Each conversation\u2019s full recorded support-agent spend was assigned to its earliest failed tool. Message order broke timestamp ties."
+  },
+  "final": "{\n  \"tools\": [\n    {\"tool\": \"find_user_id_by_email\", \"conversations\": 109, \"spend_usd\": 17.7808248},\n    {\"tool\": \"exchange_delivered_order_items\", \"conversations\": 96, \"spend_usd\": 10.5340937},\n    {\"tool\": \"return_delivered_order_items\", \"conversations\": 62, \"spend_usd\": 7.4038911}\n  ],\n  \"note\": \"Each conversation\u2019s full recorded support-agent spend was assigned to its earliest failed tool. Message order broke timestamp ties.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.0904181,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:22:01.157417+00:00",
+  "seconds": 39.153241042018635,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 10,
+  "mcpResponseBytes": 24250,
+  "usage": {
+    "input_tokens": 105795,
+    "cached_input_tokens": 85701,
+    "cache_write_input_tokens": 20080,
+    "output_tokens": 3162,
+    "reasoning_output_tokens": 575
+  },
+  "modelRequests": 7,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

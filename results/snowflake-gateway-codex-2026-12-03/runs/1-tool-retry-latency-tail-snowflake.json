@@ -1,0 +1,119 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "tool-retry-latency-tail",
+  "codexSessionId": "01a23d1c-42ee-7fe0-9d1d-00d5d9acd0cb",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 7,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAmong telecom conversations with a failed support-agent tool call, take the first failed tool call in each conversation. Compare conversations where that same tool later succeeded with conversations where it never succeeded after that failure. Use the recorded error flag for tool results. For each cohort, report the exact conversation count, p95 end-to-end duration in seconds, and total recorded support-agent spend. Use nearest-rank p95.",
+  "answer": {
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 812.698,
+      "spend_usd": 10.6606193
+    },
+    "note": "Both the initial failure and any qualifying later success were support-agent calls. Nearest-rank p95 uses root-span durations, reported to the nearest millisecond. Spend sums recorded agent costs and is rounded to seven decimal places."
+  },
+  "final": "{\n  \"later_success\": {\n    \"conversations\": 28,\n    \"p95_seconds\": 211.267,\n    \"spend_usd\": 3.8744069\n  },\n  \"no_later_success\": {\n    \"conversations\": 53,\n    \"p95_seconds\": 812.698,\n    \"spend_usd\": 10.6606193\n  },\n  \"note\": \"Both the initial failure and any qualifying later success were support-agent calls. Nearest-rank p95 uses root-span durations, reported to the nearest millisecond. Spend sums recorded agent costs and is rounded to seven decimal places.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.13517279999999998,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:13:11.840764+00:00",
+  "seconds": 67.32073237499571,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 14,
+  "mcpResponseBytes": 34883,
+  "usage": {
+    "input_tokens": 146224,
+    "cached_input_tokens": 120658,
+    "cache_write_input_tokens": 25550,
+    "output_tokens": 5920,
+    "reasoning_output_tokens": 2026
+  },
+  "modelRequests": 8,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

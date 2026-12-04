@@ -1,0 +1,53 @@
+{
+  "payload_bytes": 21672,
+  "source": "snowflake",
+  "case": "expensive-retail-first-failures",
+  "session": "2e3a8ef0-0288-48dd-854b-28f4d053a862",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 79.95003662499948,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 11,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 10
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "tools": [
+      {
+        "tool": "find_user_id_by_email",
+        "conversations": 109,
+        "spend_usd": 17.7808248
+      },
+      {
+        "tool": "exchange_delivered_order_items",
+        "conversations": 96,
+        "spend_usd": 10.5340937
+      },
+      {
+        "tool": "return_delivered_order_items",
+        "conversations": 62,
+        "spend_usd": 7.4038911
+      }
+    ],
+    "note": "Scope: retail conversations in TRACEBENCH.MCPBENCH.GATEWAY_SPANS with at least one tool call made by the support agent with STATUS_CODE_ERROR. That is 446 conversations, identified by full 32-character trace IDs; all spans fall inside the archive window. Each conversation is assigned to its earliest failed tool by span start time. Where two failed calls start at the same moment, the one earlier in the conversation's message order counts as first; reversing those ties would not change the top three. Spend is the conversation's total recorded support-agent LLM cost in USD, which matches the root span's agent_cost_usd for every conversation; LLM spans with no recorded cost are left out. Next tool after the top three: modify_pending_order_items, 37 conversations, $6.0159501."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 112013,
+    "cache_creation_input_tokens": 16772,
+    "output_tokens": 5035
+  },
+  "cost": 0.2070666,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

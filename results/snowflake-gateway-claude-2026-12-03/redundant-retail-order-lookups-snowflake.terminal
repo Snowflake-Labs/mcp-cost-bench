@@ -1,0 +1,35 @@
+
+⏺ Data checks out: lookups use consistent IDs, spans fall within the window, but 3,359 assistant LLM spans are missing cost data. Next,
+  I'll compute the repeat-lookup metrics. · summary
+
+  Called observability (ctrl+o to expand)
+
+⏺ 112 conversations so far. Before finalizing I'm checking whether any "repeats" are really duplicate span records, meaning the same
+  timestamp or message index.
+
+  Called observability (ctrl+o to expand)
+
+⏺ I found 112 conversations where the support agent successfully looked up the same retail order more than once. They contain 143
+  lookups beyond the first for each conversation and order, and the support agent recorded $31.509822 of spend on them.
+
+  - What counts: a lookup is a get_order_details call by the support agent with status OK. Repeats are grouped by full trace ID and
+    order ID. Failed lookups (119, mostly "Order not found") are left out.
+  - Checks: there were no duplicate span records. All 280 lookups in the repeated groups are separate calls, each with its own
+    timestamp and message index. Every successful lookup used a standard order ID that matched the order in its result, and all spans
+    fall inside the archive window.
+  - Spend gap: spend is only recorded on the agent's model-call spans, and 112 of the 2,085 such spans in these conversations have no
+    cost. The total is therefore what was recorded and may be slightly lower than the true spend.
+
+  {"conversations":112,"additional_lookups":143,"spend_usd":31.509822,"note":"A lookup is a get_order_details call by the support agent
+  with status OK; repeats are grouped by full trace ID and order ID. Failed lookups (119, mostly 'Order not found') are excluded. No
+  duplicate span records were found: all 280 lookups in the 137 repeated (conversation, order) pairs have distinct timestamps and
+  message indexes. All spans fall inside the archive window. Spend is the sum of recorded cost_usd on the support agent's LLM spans in
+  the 112 conversations; 112 of their 2,085 LLM spans have no recorded cost, so the figure covers recorded spend only."}
+
+✻ Baked for 1m 34s · done 1:52 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

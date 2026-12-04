@@ -1,0 +1,35 @@
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ Let me inspect the attribute keys.
+
+  Called observability 6 times (ctrl+o to expand)
+
+⏺ Found 446 retail conversations with a support-agent tool error. I'm now checking cases where two failed tool calls share the same
+  start timestamp, as that could affect which one counts as first. · summary
+
+  Called observability (ctrl+o to expand)
+
+⏺ I'll resolve ties by message order, which won't affect the top three either way. Last thing to check: whether any tool errors only
+  show up in the output text rather than an explicit ERROR status. · summary
+
+  Called observability (ctrl+o to expand)
+
+⏺ In the retail area, find_user_id_by_email accounts for the most support-agent spend when it is the first tool to fail ($17.78 across
+  109 conversations). Next are exchange_delivered_order_items and return_delivered_order_items.
+
+  {"tools":[{"tool":"find_user_id_by_email","conversations":109,"spend_usd":17.7808248},{"tool":"exchange_delivered_order_items","conve
+  rsations":96,"spend_usd":10.5340937},{"tool":"return_delivered_order_items","conversations":62,"spend_usd":7.4038911}],"note":"Scope:
+  retail conversations in TRACEBENCH.MCPBENCH.GATEWAY_SPANS with at least one tool call made by the support agent with
+  STATUS_CODE_ERROR. That is 446 conversations, identified by full 32-character trace IDs; all spans fall inside the archive window.
+  Each conversation is assigned to its earliest failed tool by span start time. Where two failed calls start at the same moment, the
+  one earlier in the conversation's message order counts as first; reversing those ties would not change the top three. Spend is the
+  conversation's total recorded support-agent LLM cost in USD, which matches the root span's agent_cost_usd for every conversation; LLM
+  spans with no recorded cost are left out. Next tool after the top three: modify_pending_order_items, 37 conversations, $6.0159501."}
+
+✻ Worked for 1m 18s · done 1:49 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

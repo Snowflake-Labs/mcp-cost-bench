@@ -1,0 +1,40 @@
+{
+  "payload_bytes": 37509,
+  "source": "snowflake",
+  "case": "spend-after-non-delivered-return-error",
+  "session": "a11b1687-c9fc-4b9e-8394-ab3586957c86",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 61.85061920800945,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 11,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 10
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "trace_id": "5cc634385f26465298f202accac90640",
+    "order_id": "#W2417020",
+    "spend_usd": 0.417483,
+    "spend_after_error_usd": 0.113271,
+    "note": "19 retail traces contain the error 'Non-delivered order cannot be returned' (return_delivered_order_items); this one has the highest recorded support-agent spend. Spend is the sum of cost_usd over the trace's support-agent LLM (chat) spans and matches the root agent_cost_usd. The opening greeting LLM span (message_index 0) has no recorded cost and is excluded. The error occurs once in this trace, at message_index 29 (2026-12-01T17:13:02.996Z), on order #W2417020. Post-error spend is the sum of the 4 agent LLM spans that start strictly later (message_index 30, 32, 34, 36); the LLM call that issued the failed return has the same timestamp as the error and is excluded."
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 87338,
+    "cache_creation_input_tokens": 23779,
+    "output_tokens": 4230
+  },
+  "cost": 0.2210346,
+  "model_requests": 9,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

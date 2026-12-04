@@ -2,7 +2,7 @@
 
 Can an AI agent answer questions about 133,062 observability spans cheaply? This repo runs
 [Braintrust's MCP cost-per-task benchmark](https://github.com/braintrustdata/mcp-trace-query) against
-**Snowflake**: the traces live in a table, and the agent reaches them through a
+**Snowflake**: the traces are ingested into Cortex AI Gateway over OTLP (or loaded into a table), and the agent reaches them through a
 [Snowflake-managed MCP server](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp)
 with two tools, `query_sql` and `get_sql_schema`. Models are called through Cortex AI Gateway.
 
@@ -15,13 +15,15 @@ the harness, questions, answer key, scorer and pinned agent CLIs unchanged, so r
 score is **spend per correct answer**: tokens at fixed scorer rates (Claude Opus: $4 in, $0.20 cache read, $5 cache write,
 $20 out per million; GPT-6.2 Sol: $2, $0.10, $2.50, $10), token cost only for every platform. Backend costs (warehouse compute, storage, hosting) are not included for any platform, including Snowflake. For reference, the Small warehouse that served the Claude Code run metered 1.88 credits in that run's hour, with about 30 seconds of query execution; this is not part of the score.
 
-## Results (run 2026-12-02)
+## Results (AI Gateway data, run 2026-12-03)
+
+The 4,000 traces (133,062 spans) were sent to Cortex AI Gateway over OTLP and read through a view on `AGENT_TRACE_TABLE`. The same questions against a standard table (`./bench seed`, run 2026-12-02) cost $0.276 per correct answer for Claude Code and $0.087 for Codex, 7% to 10% lower; single runs, no variance measured. Both are in `results/`.
 
 Claude Code 2.1.332, `claude-opus-5-5`:
 
 | Source | Correct | Spend | Per correct | Tokens | MCP calls | Median time |
 |---|---|---|---|---|---|---|
-| **Snowflake** | 20/20 | $5.52 | **$0.28** | 4.14M | 257 | 72 s |
+| **Snowflake** | 20/20 | $5.92 | **$0.30** | 4.31M | 268 | 91 s |
 | Laminar | 20/20 | $7.38 | $0.37 | 6.44M | 347 | 75 s |
 | Braintrust | 20/20 | $15.57 | $0.78 | 12.13M | 315 | 93 s |
 | LangSmith | 19/20 | $48.15 | $2.53 | 54.22M | 644 | 249 s |
@@ -32,7 +34,7 @@ Codex 0.169.1, `openai-gpt-6.2-sol`:
 
 | Source | Correct | Spend | Per correct | Tokens | MCP calls | Median time |
 |---|---|---|---|---|---|---|
-| **Snowflake** | 20/20 | $1.74 | **$0.087** | 2.08M | 183 | 33 s |
+| **Snowflake** | 20/20 | $1.92 | **$0.096** | 2.41M | 213 | 39 s |
 | Braintrust | 20/20 | $2.34 | $0.117 | 3.97M | 299 | 51 s |
 | Laminar | 19/20 | $2.47 | $0.130 | 3.47M | 303 | 74 s |
 | LangSmith | 20/20 | $2.67 | $0.134 | 5.10M | 1,505 | 60 s |
@@ -72,10 +74,16 @@ cp .env.example .env      # set SNOWFLAKE_ACCOUNT and SNOWFLAKE_CONNECTION
 ./bench setup             # pinned harness + agent CLIs + the 4,000-trace dataset (~600 MB download)
 ./bench keygen            # key pair for the read-only benchmark user
 ./bench sql setup         # database, warehouse, read-only role, service user, MCP server
-./bench seed              # load the traces into TRACEBENCH.MCPBENCH.SPANS and verify them
+./bench seed              # standard-table path: load the traces into TRACEBENCH.MCPBENCH.SPANS and verify them
 ./bench run claude --check   # connection check, no model calls
 ./bench run claude        # the 20 questions with Claude Code, then audit and score
 ./bench run codex
+
+# AI Gateway path (OTLP_TOKEN in .env: a token that can send traces to the gateway)
+./bench ingest            # send the traces to Cortex AI Gateway over OTLP
+./bench sql gateway       # secure view GATEWAY_SPANS over AGENT_TRACE_TABLE + MCP server (needs MONITOR on the gateway)
+./bench run claude --gateway
+./bench run codex --gateway
 ./bench coco claude       # optional: the same with Cortex Code (needs the `cortex` CLI)
 ./bench sql teardown      # drop everything
 ```
@@ -96,12 +104,12 @@ cp .env.example .env      # set SNOWFLAKE_ACCOUNT and SNOWFLAKE_CONNECTION
 
 | Path | What |
 |---|---|
-| `bench` | setup, keygen, SQL, seed, run, coco |
-| `sql/setup.sql`, `sql/teardown.sql` | the Snowflake objects |
+| `bench` | setup, keygen, SQL, seed, ingest, run, coco |
+| `sql/setup.sql`, `sql/gateway.sql`, `sql/teardown.sql` | the Snowflake objects, and the AI Gateway view and MCP server |
 | `src/snowflake.patch` | the Snowflake source for the harness, applied to the pinned upstream commit |
-| `src/snowflake_seed.py`, `snowflake_token.py`, `gateway_proxy.py`, `run_sql.py` | loader, JWT, gateway proxy, SQL runner |
+| `src/snowflake_seed.py`, `otlp_ingest.py`, `snowflake_token.py`, `gateway_proxy.py`, `run_sql.py` | table loader, OTLP loader, JWT, gateway proxy, SQL runner |
 | `src/check.py`, `report.py`, `coco_run.py` | audit, scoring report, Cortex Code runner |
-| `results/` | the 2026-12-02 runs: summaries, per-question output, audits, transcripts |
+| `results/` | the 2026-12-02 (table) and 2026-12-03 (AI Gateway) runs: summaries, per-question output, audits, transcripts |
 | `docs/` | the results dashboard |
 
 ## License

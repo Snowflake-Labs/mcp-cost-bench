@@ -1,0 +1,122 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "matched-model-regressions",
+  "codexSessionId": "01a23d1b-a820-7183-906c-1ec3d54701fe",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross retail support tasks that both GPT-4.1 and o4-mini ran, which tasks got both more expensive and less reliable with o4-mini? Use matched task IDs and compare all recorded conversations per model for each task. Reliability here means a conversation had no support-agent tool results with a recorded error flag. Rank qualifying tasks by the increase in mean recorded support-agent spend per conversation. Give the exact total number of qualifying tasks and the five largest increases, with each task ID, number of error-free conversations per model, and mean spend increase in USD.",
+  "answer": {
+    "qualifying_tasks": 17,
+    "top_tasks": [
+      {
+        "task_id": "99",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.057133525
+      },
+      {
+        "task_id": "111",
+        "gpt41_error_free": 3,
+        "o4mini_error_free": 2,
+        "mean_spend_increase_usd": 0.036269725
+      },
+      {
+        "task_id": "98",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.028712475
+      },
+      {
+        "task_id": "3",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.024842675
+      },
+      {
+        "task_id": "28",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.02435025
+      }
+    ],
+    "note": "Each of the 114 matched retail tasks had four recorded conversations per model."
+  },
+  "final": "{\n  \"qualifying_tasks\": 17,\n  \"top_tasks\": [\n    {\"task_id\": \"99\", \"gpt41_error_free\": 4, \"o4mini_error_free\": 3, \"mean_spend_increase_usd\": 0.057133525},\n    {\"task_id\": \"111\", \"gpt41_error_free\": 3, \"o4mini_error_free\": 2, \"mean_spend_increase_usd\": 0.036269725},\n    {\"task_id\": \"98\", \"gpt41_error_free\": 4, \"o4mini_error_free\": 3, \"mean_spend_increase_usd\": 0.028712475},\n    {\"task_id\": \"3\", \"gpt41_error_free\": 4, \"o4mini_error_free\": 3, \"mean_spend_increase_usd\": 0.024842675},\n    {\"task_id\": \"28\", \"gpt41_error_free\": 4, \"o4mini_error_free\": 3, \"mean_spend_increase_usd\": 0.02435025}\n  ],\n  \"note\": \"Each of the 114 matched retail tasks had four recorded conversations per model.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.1014785,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:12:32.173892+00:00",
+  "seconds": 39.66440554201836,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 10,
+  "mcpResponseBytes": 39582,
+  "usage": {
+    "input_tokens": 97945,
+    "cached_input_tokens": 73770,
+    "cache_write_input_tokens": 24163,
+    "output_tokens": 3367,
+    "reasoning_output_tokens": 457
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

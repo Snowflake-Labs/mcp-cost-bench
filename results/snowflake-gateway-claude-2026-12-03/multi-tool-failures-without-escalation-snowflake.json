@@ -1,0 +1,53 @@
+{
+  "payload_bytes": 37639,
+  "source": "snowflake",
+  "case": "multi-tool-failures-without-escalation",
+  "session": "0e72dc67-5c1d-4718-a77b-ebca6135d34a",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 90.47491033299593,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 16,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 15
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "traces": [
+      {
+        "trace_id": "09b0002ec13a417d9da7e0f3176654e7",
+        "spend_usd": 0.610365,
+        "failed_tools": 3
+      },
+      {
+        "trace_id": "42c76915f1ba478089e8e2443ae99d07",
+        "spend_usd": 0.488544,
+        "failed_tools": 2
+      },
+      {
+        "trace_id": "f5ffc7d266c447cabcefa0022886ac2f",
+        "spend_usd": 0.1717463,
+        "failed_tools": 2
+      }
+    ],
+    "note": "Source: TRACEBENCH.MCPBENCH.GATEWAY_SPANS. All 133,062 spans (4,000 conversations) fall inside [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z); no duplicate spans; all trace IDs are full 32-character IDs. Domain comes from the root invoke_agent span. Spend is the root span's agent_cost_usd, which matches the sum of cost_usd on the conversation's chat (LLM) spans. Some chat spans have no recorded cost and add nothing. Failed tools counts distinct gen_ai.tool.name values on execute_tool spans with requestor=assistant and STATUS_CODE_ERROR (always matches is_error=true). Telecom tool calls made by the simulated user are left out; none of them failed. A successful human transfer is a transfer_to_human_agents call by the support agent with STATUS_CODE_OK ('Transfer successful'); these conversations have none. Only 4 telecom conversations qualify; the fourth is ac2910f0689b402795993ec3986039c9 ($0.0726572, 2 failed tools). The two highest-spend telecom conversations with 2+ failed tools (80a802fc..., $0.843; a422f252..., $0.782) are left out because they were transferred to a human. Failures in the first two results are 'Tool ... not found' errors; the third has an argument error on get_customer_by_phone and a 'bill already awaiting payment' error on send_payment_request."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 168687,
+    "cache_creation_input_tokens": 28920,
+    "output_tokens": 6096
+  },
+  "cost": 0.30036139999999995,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

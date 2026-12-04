@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 60077,
+  "source": "snowflake",
+  "case": "wrong-item-return-or-exchange",
+  "session": "5d7ad332-083f-4756-a260-f87e6009b7f6",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 158.3641918329813,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 10,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 9
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 2,
+    "spend_usd": 0.1112164,
+    "note": "Retail conversations in the window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) UTC with a customer message containing 'wrong item' (case-insensitive): 6. Of these, 2 had a successful support-agent return_delivered_order_items or exchange_delivered_order_items call (status OK, is_error false): 8bb38997ef8c4781b50b2b7c94dbd99a (one failed and one successful return; $0.0247264) and 8f2ea0b2422f4d8ca4ebe95451d9cf94 (successful return; $0.08649). No matching conversation had a successful exchange. The other 4 only cancelled or modified pending orders. Spend is the sum of the support agent's LLM span costs, which matches each conversation's stored agent cost."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 240869,
+    "cache_creation_input_tokens": 40475,
+    "output_tokens": 4188
+  },
+  "cost": 0.33439680000000005,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

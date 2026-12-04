@@ -1,0 +1,91 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "no-connection-spend",
+  "codexSessionId": "01a23d20-1b68-7cd0-a68c-4c598ecfaf73",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 6,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nIn how many telecom conversations did a speed test run by the support agent return \"Speed test failed: No Connection.\"? How much did the support agent spend across those whole conversations? Count each conversation once, including any that later recovered.",
+  "answer": {
+    "conversations": 179,
+    "spend_usd": 18.3831668,
+    "note": "Each conversation was counted once, and spend covers the full conversation. The count includes 151 conversations with a later successful speed test."
+  },
+  "final": "{\"conversations\":179,\"spend_usd\":18.3831668,\"note\":\"Each conversation was counted once, and spend covers the full conversation. The count includes 151 conversations with a later successful speed test.\"}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.0725443,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:17:23.883313+00:00",
+  "seconds": 33.661487000004854,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 10,
+  "mcpResponseBytes": 16738,
+  "usage": {
+    "input_tokens": 96221,
+    "cached_input_tokens": 79488,
+    "cache_write_input_tokens": 16719,
+    "output_tokens": 2277,
+    "reasoning_output_tokens": 216
+  },
+  "modelRequests": 7,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

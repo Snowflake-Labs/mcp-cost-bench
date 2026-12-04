@@ -1,0 +1,35 @@
+  e","retail","telecom","note"],"additionalProperties":false}
+
+  Called observability 5 times (ctrl+o to expand)
+
+⏺ All transfer spans are successful transfer_to_human_agents calls. Now I'll determine which spans count as support-agent spend.
+  · summary
+
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ Data validated — domains are consistent, spans are within the window, and cost only appears on assistant LLM spans (3,359 lack cost
+  data). Now I'll compute the final numbers. · summary
+
+  Called observability (ctrl+o to expand)
+
+⏺ Every airline and retail transfer conversation, plus 343 of the 542 in telecom, has exactly one assistant LLM span with no cost. I'm
+  checking what those spans are before I finalize.
+
+  Called observability 2 times (ctrl+o to expand)
+
+⏺ {"airline":{"conversations":206,"spend_usd":15.792877},"retail":{"conversations":104,"spend_usd":8.8029355},"telecom":{"conversations
+  ":542,"spend_usd":60.311443},"note":"A successful transfer means a transfer_to_human_agents tool span requested by the assistant with
+  status STATUS_CODE_OK and output 'Transfer successful'. Each conversation (full trace_id) is counted once. All 871 transfer spans in
+  the data met this definition and none failed. Airline had 215 transfer spans across 206 conversations, telecom had 552 across 542,
+  and retail had 104 across 104. Spend is the sum of cost_usd on every support-agent (assistant) LLM span in those conversations. Only
+  those spans carry a cost; the user and tool spans have none. 653 of the assistant spans in these conversations have no cost (206
+  airline, 104 retail, 343 telecom). They are the fixed opening greeting at message_index 0, which has no token usage, so they add
+  nothing. All spans fall within the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z)."}
+
+✻ Baked for 1m 2s · done 1:43 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

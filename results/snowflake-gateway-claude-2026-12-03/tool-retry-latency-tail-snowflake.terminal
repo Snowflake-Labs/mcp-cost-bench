@@ -1,0 +1,35 @@
+    "later_success": {
+      "conversations": 28,
+      "p95_seconds": 211.267,
+      "spend_usd": 3.8744069
+    },
+    "no_later_success": {
+      "conversations": 53,
+      "p95_seconds": 1517.191,
+      "spend_usd": 10.6606193
+    },
+    "note": "Telecom only, all spans within [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). 81 telecom conversations had at least
+  one failed support-agent tool call (execute_tool spans with requestor='assistant' and gen_ai.output.messages.is_error=true;
+  customer-side telecom tools excluded). For each conversation, the first failure is the lowest message_index. A conversation counts as
+  later_success if the same gen_ai.tool.name later has a non-error call by the support agent. End-to-end duration runs from the
+  earliest span start to the latest span end in the trace. In 8 of these 81 conversations the root span ends before the conversation's
+  last messages; if the root span alone is used, p95 drops to 812.697 s for no_later_success and stays 211.267 s for later_success.
+  Nearest-rank p95 is the ceil(0.95*n)-th smallest value: rank 27 of 28 and rank 51 of 53. Spend is the sum of cost_usd on the support
+  agent's chat spans, which matches the root span's agent_cost_usd for every trace."
+  }
+
+  - Duration: I measured end-to-end duration from the first span to the last span in each conversation, not from the root span. In some
+    traces the root span closes early. In one case, trace 40e01ef1951d49c1a9e1e721b111ad54, the root ends at 14:05:31 but messages
+    continue until 14:47:44. This only changes the no-later-success p95.
+  - Data checks: No duplicate spans, timestamps match message order, and every trace stays in one area. The spend total matches the
+    root span's recorded agent cost exactly.
+  - Repeated tasks: Some telecom task/trial/model combinations appear in several traces. Their content and timing differ, so I counted
+    each trace as its own conversation.
+
+✻ Worked for 2m 28s · done 1:30 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

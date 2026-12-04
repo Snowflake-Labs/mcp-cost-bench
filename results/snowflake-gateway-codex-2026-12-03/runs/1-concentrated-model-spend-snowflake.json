@@ -1,0 +1,81 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "concentrated-model-spend",
+  "codexSessionId": "01a23d21-98a0-7e32-a6e7-871f90e6aa28",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nAcross all support conversations, how many had a single support-agent model call account for at least half of that conversation\u2019s recorded model spend, and how much did those conversations cost in total? Compute each conversation\u2019s total from all recorded support-agent model calls. Exclude conversations with zero recorded model spend. Report the exact conversation count and combined spend in USD.",
+  "answer": {
+    "conversations": 20,
+    "spend_usd": 0.1337208,
+    "note": ""
+  },
+  "final": "{\"conversations\":20,\"spend_usd\":0.13372080000000000354,\"note\":\"\"}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.07351239999999999,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:19:01.458564+00:00",
+  "seconds": 32.83093383398955,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 8,
+  "mcpResponseBytes": 11912,
+  "usage": {
+    "input_tokens": 85120,
+    "cached_input_tokens": 67959,
+    "cache_write_input_tokens": 17149,
+    "output_tokens": 2382,
+    "reasoning_output_tokens": 663
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

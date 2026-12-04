@@ -1,0 +1,35 @@
+⏺ All chat spans are from the assistant, some missing cost_usd, and 19 traces show the "Non-delivered order cannot be returned" error.
+  Now I'll rank those traces by spend. · summary
+
+  Called observability 3 times (ctrl+o to expand)
+
+⏺ The top trace is 5cc634385f26465298f202accac90640. Next I'll compute the exact spend after the error.
+
+  Called observability (ctrl+o to expand)
+
+⏺ The most expensive match is trace 5cc634385f26465298f202accac90640, with $0.417483 in recorded support-agent spend and $0.113271 of
+  that after the error.
+
+  - How I found it: 19 retail conversations contain the "Error: Non-delivered order cannot be returned" error from
+    return_delivered_order_items. This trace has the highest recorded spend of the 19.
+  - Spend: I added up cost_usd across the trace's support-agent LLM spans. The result matches the agent_cost_usd stored on the
+    conversation's root span. The opening greeting span has no recorded cost, so it isn't counted.
+  - The error: It happened once in this trace, at message 29 (17:13:02.996 UTC), on order #W2417020.
+  - After the error: Four agent LLM spans came later (messages 30, 32, 34 and 36), costing 0.028311 + 0.027381 + 0.027696 + 0.029883.
+    The LLM call that issued the failed return has the same timestamp as the error, so it isn't counted.
+
+  {"trace_id":"5cc634385f26465298f202accac90640","order_id":"#W2417020","spend_usd":0.417483,"spend_after_error_usd":0.113271,"note":"1
+  9 retail traces contain the error 'Non-delivered order cannot be returned' (return_delivered_order_items); this one has the highest
+  recorded support-agent spend. Spend is the sum of cost_usd over the trace's support-agent LLM (chat) spans and matches the root
+  agent_cost_usd. The opening greeting LLM span (message_index 0) has no recorded cost and is excluded. The error occurs once in this
+  trace, at message_index 29 (2026-12-01T17:13:02.996Z), on order #W2417020. Post-error spend is the sum of the 4 agent LLM spans that
+  start strictly later (message_index 30, 32, 34, 36); the LLM call that issued the failed return has the same timestamp as the error
+  and is excluded."}
+
+✻ Cooked for 1m 1s · done 1:50 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

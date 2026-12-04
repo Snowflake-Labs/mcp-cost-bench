@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 24840,
+  "source": "snowflake",
+  "case": "no-service-escalations",
+  "session": "786595e2-1452-4ea8-a869-f548d172b7a6",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 90.47949299999163,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 16,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 15
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 130,
+    "spend_usd": 11.9557351,
+    "note": "Telecom conversations (one trace per conversation, original full trace IDs) with a customer message containing 'no service' (case-insensitive; 225 conversations) and a successful transfer_to_human_agents call by the support agent ('Transfer successful'; 542 conversations). 130 conversations meet both conditions, each counted once. Spend is the support agent's recorded cost; the per-conversation agent cost and the sum of LLM-call costs agree at 11.9557351 USD. All spans fall within the archive window and none are duplicated."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 133411,
+    "cache_creation_input_tokens": 19302,
+    "output_tokens": 5841
+  },
+  "cost": 0.24011620000000003,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

@@ -1,0 +1,65 @@
+{
+  "payload_bytes": 38650,
+  "source": "snowflake",
+  "case": "exchange-retry-changed-items",
+  "session": "ae904c06-1e4b-4e2c-aa2c-931e96a45b37",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 144.73874295901624,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 16,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 15
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "trace_ids": [
+      "1d67f5e1d26242149e39a73237b99980",
+      "1d959334d8834e468ef75df539e1b734",
+      "2c6b2e8c83374829af2954fbdb97984d",
+      "489c241dca6a4d47a04e2446027f62b9",
+      "7d505c61cc9e473d80aba1cceef0d15f",
+      "cdbe402db5cc4fdeb60eefa1b34d94d1",
+      "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "e0a9f6d4bf05407185c091b863a00f1c",
+      "ec9b7579b72e45608b9e7209af6bb5bc"
+    ],
+    "example": {
+      "trace_id": "dc8cdd037bff47d3ac09e221cbe4e4fa",
+      "order_id": "#W4316152",
+      "returned_before": [
+        "7292993796",
+        "7292993796"
+      ],
+      "returned_after": [
+        "7292993796"
+      ],
+      "replacement_before": [
+        "3761330360",
+        "9647374798"
+      ],
+      "replacement_after": [
+        "3761330360"
+      ]
+    },
+    "note": "Scope: retail traces in [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z); all spans fall in the window. A failed exchange_delivered_order_items call is one with status STATUS_CODE_ERROR, which always matches is_error=true. Calls are ordered by message_index within a trace because some timestamps are tied. For each trace and order, the first success that follows a failure is compared with the most recent failure before it. item_ids and new_item_ids are compared separately as sorted lists that keep duplicates. No order had more than one failure-then-success sequence. 9 traces qualify; 14 other failure-then-success retries kept identical item lists and were excluded. Spend is the sum of cost_usd on support-agent (assistant) LLM spans, the only spans with a recorded cost. The highest is dc8cdd037bff47d3ac09e221cbe4e4fa at $0.339765 (exchange failed at message 19, succeeded at message 27). The runner-up, 7d505c61cc9e473d80aba1cceef0d15f at $0.338925, has the same order and item changes."
+  },
+  "usage": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 264287,
+    "cache_creation_input_tokens": 29047,
+    "output_tokens": 8014
+  },
+  "cost": 0.35850040000000005,
+  "model_requests": 16,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

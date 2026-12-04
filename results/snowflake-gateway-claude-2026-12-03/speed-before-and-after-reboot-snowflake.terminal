@@ -1,0 +1,35 @@
+  ┌──────────────────────────────────┬───────────────┬──────────────┬─────────┐
+  │              Trace               │ Before (Mbps) │ After (Mbps) │ Change  │
+  ├──────────────────────────────────┼───────────────┼──────────────┼─────────┤
+  │ ac13c0ef05ae4457a340ca559c36b728 │ 0.01          │ 27.50        │ +27.49  │
+  ├──────────────────────────────────┼───────────────┼──────────────┼─────────┤
+  │ a7cc231eb7a543f1ae22cb113ebe3029 │ 55.00         │ 275.00       │ +220.00 │
+  ├──────────────────────────────────┼───────────────┼──────────────┼─────────┤
+  │ a89f47486ce34e67ba8d795bfcc2d6c2 │ 0.05          │ 275.00       │ +274.95 │
+  └──────────────────────────────────┴───────────────┴──────────────┴─────────┘
+
+  - Who made the call: each tool call records whether the agent or the user asked for it. I counted only the agent's calls, which
+    leaves out the user's reboots and speed tests.
+  - Which results count: I used only successful calls that reported a speed in Mbps. Results saying "Speed test failed: No Connection."
+    were dropped.
+  - Order: I ordered events by each call's message position in the conversation. Timestamps sometimes tie, but they never contradict
+    that order.
+  - Why only 3: the agent ran a speed test in 283 conversations and rebooted in 244, but most never had a measured test both before and
+    after the reboot.
+  - Smallest change: I took it as the lowest after-minus-before value. With all three positive, the smallest absolute change is the
+    same trace. There was no tie, so the spend tie-break wasn't needed.
+  - Window: all spans fall inside the archive window.
+
+  {"conversations":3,"median_change_mbps":220,"weakest":{"trace_id":"ac13c0ef05ae4457a340ca559c36b728","before_mbps":0.01,"after_mbps":
+  27.5},"note":"Pairs use only successful run_speed_test and reboot_device calls made by the support agent (requestor = assistant) in
+  telecom, ordered by message_index. 'Speed test failed: No Connection' results were excluded. The three changes were +27.49, +220.00
+  and +274.95 Mbps. Smallest change means the lowest after-minus-before value; there was no tie, so the spend tie-break was not needed.
+  All spans fall inside the archive window."}
+
+✻ Crunched for 1m 39s · done 1:35 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

@@ -1,0 +1,87 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "cancellation-credits-by-payment-method",
+  "codexSessionId": "01a23d23-5da6-7f40-91dc-1d340d92b095",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 5,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nHow much credit did airline cancellation tool results record on credit cards versus gift cards? Use the first successful cancellation per conversation and reservation. For each payment method, sum the absolute negative payment-history amounts and count distinct conversations with such a credit. Count a conversation once in each applicable method.",
+  "answer": {
+    "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982
+    },
+    "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619
+    },
+    "note": ""
+  },
+  "final": "{\n  \"credit_card\": {\"conversations\": 136, \"credited_usd\": 334982},\n  \"gift_card\": {\"conversations\": 83, \"credited_usd\": 175619},\n  \"note\": \"\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.06852739999999999,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:20:57.446605+00:00",
+  "seconds": 26.56138283299515,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 8,
+  "mcpResponseBytes": 23020,
+  "usage": {
+    "input_tokens": 83166,
+    "cached_input_tokens": 64959,
+    "cache_write_input_tokens": 18195,
+    "output_tokens": 1652,
+    "reasoning_output_tokens": 205
+  },
+  "modelRequests": 6,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

@@ -1,0 +1,69 @@
+{
+  "payload_bytes": 22654,
+  "source": "snowflake",
+  "case": "matched-model-regressions",
+  "session": "54b962f6-a986-4050-966b-c2e98316cb44",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 84.48326087501482,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 13,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 12
+  },
+  "failed_calls": 1,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "qualifying_tasks": 17,
+    "top_tasks": [
+      {
+        "task_id": "99",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.057133525
+      },
+      {
+        "task_id": "111",
+        "gpt41_error_free": 3,
+        "o4mini_error_free": 2,
+        "mean_spend_increase_usd": 0.036269725
+      },
+      {
+        "task_id": "98",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.028712475
+      },
+      {
+        "task_id": "3",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.024842675
+      },
+      {
+        "task_id": "28",
+        "gpt41_error_free": 4,
+        "o4mini_error_free": 3,
+        "mean_spend_increase_usd": 0.02435025
+      }
+    ],
+    "note": "Scope: retail root conversation spans in the window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) UTC. The model is taken from the chat spans, and every trace uses exactly one model. All 114 retail task IDs were run by both gpt-4.1-2025-04-14 and o4-mini-2025-04-16, with 4 conversations per model per task (456 each), and all were included. Spend per conversation is the root span's agent_cost_usd, which equals the sum of the support agent's chat-span cost_usd in every trace. A conversation counts as error-free if none of its support-agent tool spans (execute_tool, requestor=assistant) has status STATUS_CODE_ERROR. That status always matches is_error=true in the tool output. A task qualifies if o4-mini's mean spend per conversation is strictly higher and its error-free share is strictly lower than GPT-4.1's. Tasks are ranked by mean spend increase (o4-mini minus GPT-4.1, USD). There are no ties among the top five."
+  },
+  "usage": {
+    "input_tokens": 28,
+    "cache_read_input_tokens": 146846,
+    "cache_creation_input_tokens": 20583,
+    "output_tokens": 5500
+  },
+  "cost": 0.2423962,
+  "model_requests": 14,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

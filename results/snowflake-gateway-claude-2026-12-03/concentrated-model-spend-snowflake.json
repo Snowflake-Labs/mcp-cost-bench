@@ -1,0 +1,38 @@
+{
+  "payload_bytes": 16987,
+  "source": "snowflake",
+  "case": "concentrated-model-spend",
+  "session": "51fc7d5b-6bc5-48a7-a312-54b7c10dd9dc",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 55.83470449998276,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 10,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 9
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 20,
+    "spend_usd": 0.1337208,
+    "note": "I added up the recorded cost of every support-agent model call (chat spans) in each of the 4,000 conversations. Every conversation had spend above zero, so none were excluded. Each conversation's total matches the agent_cost_usd on its root span. All spans fall inside the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z), and there are no duplicate spans. 3,359 chat spans have no recorded cost; they add nothing and were left out. In the 20 matching conversations, the largest call's share runs from about 52.4% to 84.5%, so none sits close to the 50% cutoff. They are 7 airline, 5 retail and 8 telecom conversations. Their full trace IDs are: bfaceb85d7274de5b37ce31fdf90fb39, dc3852354a3b4c938814d0d64d004f15, 361927cec4c94085bdf4d4ac456ceec1, 0ded6027b409489d91ccf3082f14c09c, 34bdbbc360484a8aa1d36f8cd48aacec, f530f6d56f9b44e3a5914d3d1f84f8ec, 846be49e5124417f9130953792dca7c7, 31996625aeab4a9f8b77b1ad0789e8aa, bd2d5557ee8b47d78795ff31974000cd, 15b1880b069f420889b12e1b9b00d0c7, e702dcb1ac4e4119ba4f2b6e98c4a615, 71665eecff6e468b9a23e82e3815f12a, 2f8f99701c29401fa9ea60f7b2fc7d75, cc49898a68c94eee93dd7648032eae23, e527d3ea91bd4b54b8094bbbc46ca1ff, a43121969ef14fc99e4146072c12b4f7, 6a958aab9770443f9a54db08a7961d3f, 75a4d8979e7f40f4a21f349d23304e78, 7372afea4b5b4f97849940384b3f8e28, 311fedce60ac45789228924e0cedce63."
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 67138,
+    "cache_creation_input_tokens": 13279,
+    "output_tokens": 4033
+  },
+  "cost": 0.16055460000000002,
+  "model_requests": 9,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

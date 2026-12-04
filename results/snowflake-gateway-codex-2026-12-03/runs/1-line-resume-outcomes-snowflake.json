@@ -1,0 +1,119 @@
+{
+  "source": "snowflake",
+  "trial": 1,
+  "case": "line-resume-outcomes",
+  "codexSessionId": "01a23d1d-49de-7ac1-b78c-242059761a59",
+  "codeMode": "default",
+  "codexDefaults": false,
+  "model": "gpt-6.2-sol",
+  "benchmarkRunId": null,
+  "codeModeExecs": 7,
+  "prompt": "The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.\nUse the connected observability tools. The archive window is [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z) in UTC. The support areas are airline, retail, and telecom. Costs refer to recorded spend by the support agent, in USD. Use original full trace IDs. If a requested result is unavailable, say so in note.\n\nFor telecom conversations where the support agent got \"Line must be suspended to resume\" when trying to resume a line, what happened after the first such failure? Count a conversation as recovered if the support agent later successfully resumed that same line. Otherwise, count it as escalated if a successful transfer to a human was recorded after the failure, or as unresolved if neither happened. For each outcome give the exact count, total recorded support-agent spend, and the trace ID of the highest-spend conversation. If a group is empty, give zero count and spend and a null trace ID.",
+  "answer": {
+    "recovered": {
+      "conversations": 0,
+      "spend_usd": 0,
+      "most_expensive_trace_id": null
+    },
+    "escalated": {
+      "conversations": 9,
+      "spend_usd": 0.8274272,
+      "most_expensive_trace_id": "8fdff47c0576486a97b91e8bd5e4fc92"
+    },
+    "unresolved": {
+      "conversations": 3,
+      "spend_usd": 0.4928552,
+      "most_expensive_trace_id": "a885fa0e05304339889cff19b9da41d5"
+    },
+    "note": "Spend covers the full conversation, including recorded costs before the first failure."
+  },
+  "final": "{\n  \"recovered\": {\n    \"conversations\": 0,\n    \"spend_usd\": 0,\n    \"most_expensive_trace_id\": null\n  },\n  \"escalated\": {\n    \"conversations\": 9,\n    \"spend_usd\": 0.8274272,\n    \"most_expensive_trace_id\": \"8fdff47c0576486a97b91e8bd5e4fc92\"\n  },\n  \"unresolved\": {\n    \"conversations\": 3,\n    \"spend_usd\": 0.4928552,\n    \"most_expensive_trace_id\": \"a885fa0e05304339889cff19b9da41d5\"\n  },\n  \"note\": \"Spend covers the full conversation, including recorded costs before the first failure.\"\n}",
+  "passed": true,
+  "status": 0,
+  "timedOut": false,
+  "firstCached": 0,
+  "warmStarts": [],
+  "costUsd": 0.111968,
+  "atLeastPartialCost": false,
+  "startedAt": "2026-12-03T18:14:19.166500+00:00",
+  "seconds": 46.983737125003245,
+  "calls": [
+    {
+      "tool": "get_sql_schema",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": true
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    },
+    {
+      "tool": "query_sql",
+      "server": "observability",
+      "failed": false
+    }
+  ],
+  "requestedCalls": 13,
+  "mcpResponseBytes": 36646,
+  "usage": {
+    "input_tokens": 131564,
+    "cached_input_tokens": 106960,
+    "cache_write_input_tokens": 24588,
+    "output_tokens": 3977,
+    "reasoning_output_tokens": 530
+  },
+  "modelRequests": 8,
+  "outOfScope": false,
+  "nonMcpEvents": []
+}

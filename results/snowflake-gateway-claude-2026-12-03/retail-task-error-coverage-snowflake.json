@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 21493,
+  "source": "snowflake",
+  "case": "retail-task-error-coverage",
+  "session": "a0e0d381-2203-468c-b50e-3b6728c938cd",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 61.85820566597977,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 13,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 12
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "tasks": 83,
+    "conversations": 446,
+    "spend_usd": 48.9472254,
+    "note": "Retail conversations where at least one tool span requested by the support agent (requestor='assistant') had status STATUS_CODE_ERROR (all 624 such spans also have is_error=true). Each conversation is counted once by full trace ID; all 446 matched one root span. Tasks = distinct root task_id values (83 of 114 retail tasks). Spend = sum of root agent_cost_usd for those 446 conversations, which equals the sum of the support agent's chat-span cost_usd; some chat spans have no cost recorded, so this is recorded spend only. All spans fall inside the archive window."
+  },
+  "usage": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 82908,
+    "cache_creation_input_tokens": 19333,
+    "output_tokens": 4353
+  },
+  "cost": 0.20037860000000002,
+  "model_requests": 9,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

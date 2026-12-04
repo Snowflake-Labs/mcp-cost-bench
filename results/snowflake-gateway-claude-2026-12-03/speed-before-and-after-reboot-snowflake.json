@@ -1,0 +1,43 @@
+{
+  "payload_bytes": 41892,
+  "source": "snowflake",
+  "case": "speed-before-and-after-reboot",
+  "session": "f4a98e1d-844a-4110-9d4c-b43671fe7326",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 99.48800633402425,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 13,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 12
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "conversations": 3,
+    "median_change_mbps": 220,
+    "weakest": {
+      "trace_id": "ac13c0ef05ae4457a340ca559c36b728",
+      "before_mbps": 0.01,
+      "after_mbps": 27.5
+    },
+    "note": "Pairs use only successful run_speed_test and reboot_device calls made by the support agent (requestor = assistant) in telecom, ordered by message_index. 'Speed test failed: No Connection' results were excluded. The three changes were +27.49, +220.00 and +274.95 Mbps. Smallest change means the lowest after-minus-before value; there was no tie, so the spend tie-break was not needed. All spans fall inside the archive window."
+  },
+  "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 199194,
+    "cache_creation_input_tokens": 33047,
+    "output_tokens": 6659
+  },
+  "cost": 0.3383578,
+  "model_requests": 13,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

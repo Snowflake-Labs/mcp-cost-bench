@@ -1,0 +1,48 @@
+{
+  "payload_bytes": 24184,
+  "source": "snowflake",
+  "case": "human-escalation-spend-by-area",
+  "session": "21dd574c-8c3b-478d-b880-f38608f38e76",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 63.37939170800382,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 11,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 10
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "airline": {
+      "conversations": 206,
+      "spend_usd": 15.792877
+    },
+    "retail": {
+      "conversations": 104,
+      "spend_usd": 8.8029355
+    },
+    "telecom": {
+      "conversations": 542,
+      "spend_usd": 60.311443
+    },
+    "note": "A successful transfer means a transfer_to_human_agents tool span requested by the assistant with status STATUS_CODE_OK and output 'Transfer successful'. Each conversation (full trace_id) is counted once. All 871 transfer spans in the data met this definition and none failed. Airline had 215 transfer spans across 206 conversations, telecom had 552 across 542, and retail had 104 across 104. Spend is the sum of cost_usd on every support-agent (assistant) LLM span in those conversations. Only those spans carry a cost; the user and tool spans have none. 653 of the assistant spans in these conversations have no cost (206 airline, 104 retail, 343 telecom). They are the fixed opening greeting at message_index 0, which has no token usage, so they add nothing. All spans fall within the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z)."
+  },
+  "usage": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 101452,
+    "cache_creation_input_tokens": 20567,
+    "output_tokens": 4209
+  },
+  "cost": 0.2073854,
+  "model_requests": 10,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

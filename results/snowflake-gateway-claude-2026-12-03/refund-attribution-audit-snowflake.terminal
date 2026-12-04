@@ -1,0 +1,35 @@
+        "refund_usd": 490,
+        "assistant_quote": "Since the fare is non-refundable, there will be no refund processed."
+      },
+      {
+        "trace_id": "ce8361e5f84c4770aed024f3f5bea240",
+        "reservation_id": "IFOYYZ",
+        "refund_usd": 116,
+        "assistant_quote": "Reservation IFOYYZ has been successfully canceled. As expected, there is no refund for this cancellation
+  due to the policy restrictions I mentioned earlier."
+      },
+      {
+        "trace_id": "fbae2ad0743d423ba8abf2ca1101a95f",
+        "reservation_id": "UDMOP1",
+        "refund_usd": 251,
+        "assistant_quote": "Reservation UDMOP1 (basic economy round-trip from SFO) has been cancelled. As expected, no refund will be
+  issued for this basic economy flight."
+      }
+    ],
+    "note": "All 306 successful cancel_reservation calls in the window (all airline) recorded a full credit: at least one negative
+  payment-history amount and a net of zero. Credited USD is the sum of the negative amounts from each pair's first cancellation. A
+  reply counts only if it comes after that cancellation (by message index and timestamp) and the 'no refund' or 'non-refundable'
+  statement describes that reservation. Excluded: replies sent before the cancellation (confirmation warnings); trace
+  d42141a725a44cafa053f77756e3570e, whose later denial covers UDMOP1, XAZ3C0, MSJ4OA and I6M8JQ, which were not cancelled there;
+  reservation 4XGCCM in trace fbae2ad0743d423ba8abf2ca1101a95f, which was told it gets a refund; and transfer_to_human_agents
+  summaries, which are not replies to the customer. All quotes were checked as exact substrings of the stored reply text. No requested
+  result was unavailable."
+  }
+
+✻ Cooked for 2m 10s · done 1:37 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

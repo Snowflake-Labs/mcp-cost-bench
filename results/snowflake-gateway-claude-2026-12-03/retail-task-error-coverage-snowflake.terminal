@@ -1,0 +1,35 @@
+  type":"string"}},"required":["tasks","conversations","spend_usd","note"],"additionalProperties":false}
+
+  Called observability 8 times (ctrl+o to expand)
+
+⏺ Quick status: retail has 624 support-agent tool error spans across 446 conversations. Next I'm checking which cost field to use and
+  whether any traces are duplicated.
+
+  Called observability 5 times (ctrl+o to expand)
+
+⏺ 83 retail tasks had at least one conversation where a support-agent tool call errored. That covers 446 conversations, which together
+  recorded about $48.95 in support-agent spend.
+
+  - What counts as an error: a tool span requested by the support agent (requestor = 'assistant') with status STATUS_CODE_ERROR. All
+    624 such retail spans also carried is_error = true. No tool span with an OK status had an error message, so none were missed.
+    Telecom tool calls made by the user simulator never error, and they aren't support-agent calls anyway.
+  - Counting: each conversation counts once by its full trace ID, no matter how many of its tools failed. Each of the 446 matched to
+    exactly one root span, so none were duplicated or missing. The 83 is the number of distinct task IDs on those root spans, out of
+    114 retail tasks overall.
+  - Spend: the sum of agent_cost_usd on the 446 root spans. It matches the total of cost_usd on the support agent's model-call spans in
+    the same conversations. Some model-call spans have no cost recorded, so the total covers recorded spend only.
+  - Time window: all spans in the view fall inside the archive window, so the window filter excluded nothing.
+
+  {"tasks":83,"conversations":446,"spend_usd":48.9472254,"note":"Retail conversations where at least one tool span requested by the
+  support agent (requestor='assistant') had status STATUS_CODE_ERROR (all 624 such spans also have is_error=true). Each conversation is
+  counted once by full trace ID; all 446 matched one root span. Tasks = distinct root task_id values (83 of 114 retail tasks). Spend =
+  sum of root agent_cost_usd for those 446 conversations, which equals the sum of the support agent's chat-span cost_usd; some chat
+  spans have no cost recorded, so this is recorded spend only. All spans fall inside the archive window."}
+
+✻ Worked for 1m 0s · done 1:42 PM
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ don't ask on (shift+tab to cycle)                                                          ✔ Update installed · restart to apply
+

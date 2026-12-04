@@ -6,9 +6,12 @@
 #   ./bench sql setup|teardown       create (or remove) the Snowflake objects: database, warehouse, role,
 #                                    service user, MCP server
 #   ./bench seed                     load the 4,000 traces into TRACEBENCH.MCPBENCH.SPANS and verify them
+#   ./bench ingest                   or send them to Cortex AI Gateway over OTLP (needs OTLP_TOKEN),
+#   ./bench sql gateway              then create the view and MCP server that read them
 #   ./bench run claude|codex         answer the 20 questions isolated from this machine through Cortex AI
 #       [--cases id1,id2]            Gateway, then audit and score
 #       [--out name] [--check]       --check: only verify the CLI, data and MCP connection; no model calls
+#       [--gateway]                  read the data from AI Gateway (GATEWAY_SPANS) instead of SPANS
 #   ./bench coco claude|codex        the same 20 questions with Cortex Code (`cortex exec`) as the harness
 #       [--cases id1,id2]
 #
@@ -57,7 +60,7 @@ setup() {
   fi
   (cd "$HARNESS" && uv sync --locked --python 3.11 -q && pnpm install --frozen-lockfile --silent)
   [ -x "$TOOLS_PY" ] || uv venv --python 3.11 -q .venv
-  uv pip install -q --python "$TOOLS_PY" snowflake-connector-python PyJWT cryptography
+  uv pip install -q --python "$TOOLS_PY" snowflake-connector-python PyJWT cryptography requests opentelemetry-proto
   # The benchmarked CLI versions, installed here. Any claude or codex already on this machine is ignored.
   [ -x tools/claude/node_modules/.bin/claude ] || npm install --prefix tools/claude --no-audit --no-fund -s "@anthropic-ai/claude-code@$CLAUDE_VERSION"
   [ -x tools/codex/node_modules/.bin/codex ] || npm install --prefix tools/codex --no-audit --no-fund -s "@openai/codex@$CODEX_VERSION"
@@ -93,7 +96,8 @@ sql() {
       [ -f "$MCPBENCH_KEY.pub" ] || { echo "run ./bench keygen first" >&2; exit 1; }
       "$TOOLS_PY" src/run_sql.py sql/setup.sql "$MCPBENCH_KEY.pub" ;;
     teardown) "$TOOLS_PY" src/run_sql.py sql/teardown.sql ;;
-    *) echo "usage: ./bench sql setup|teardown" >&2; exit 1 ;;
+    gateway) "$TOOLS_PY" src/run_sql.py sql/gateway.sql ;;
+    *) echo "usage: ./bench sql setup|teardown|gateway" >&2; exit 1 ;;
   esac
 }
 
@@ -104,20 +108,28 @@ seed() {
   "$TOOLS_PY" src/check.py seed "$FIXTURE"
 }
 
+ingest() {
+  need_setup; load_env
+  : "${OTLP_TOKEN:?set OTLP_TOKEN in .env to a token that can send traces to the gateway}"
+  OTLP_ENDPOINT="$GATEWAY/telemetry/v1/traces" "$TOOLS_PY" src/otlp_ingest.py "$FIXTURE" --service tau2-support-otlp
+}
+
 run() {
   need_setup; load_env
   local agent="${1:-}"; shift || true
   [ "$agent" = claude ] || [ "$agent" = codex ] || { echo "usage: ./bench run claude|codex [--cases id1,id2] [--out name] [--check]" >&2; exit 1; }
   [ -f "$MCPBENCH_KEY" ] || { echo "no key at $MCPBENCH_KEY: ./bench keygen" >&2; exit 1; }
-  local cases="" name="snowflake-$agent-$(date -u +%Y%m%dT%H%M%SZ)" check=""
+  local cases="" name="" check="" gateway=""
   while [ $# -gt 0 ]; do
     case "$1" in
       --cases) cases="$2"; shift 2 ;;
       --out) name="$2"; shift 2 ;;
       --check) check=1; shift ;;
+      --gateway) gateway=1; shift ;;
       *) echo "unknown argument: $1" >&2; exit 1 ;;
     esac
   done
+  [ -n "$name" ] || name="snowflake-${gateway:+gateway-}$agent-$(date -u +%Y%m%dT%H%M%SZ)"
   local final="$ROOT/results/$name"
   [ -e "$final" ] && { echo "$final exists; pick another --out" >&2; exit 1; }
   # Keep the machine awake: sleep drops the MCP connections and skews runtimes.
@@ -137,6 +149,10 @@ run() {
   local token
   token="$("$TOOLS_PY" "$ROOT/src/snowflake_token.py")"
   local agent_env=(SNOWFLAKE_HOST="$HOST" SNOWFLAKE_MCP_TOKEN="$token")
+  if [ -n "$gateway" ]; then
+    agent_env+=(TAU2_SNOWFLAKE_MCP_URL="https://$HOST/api/v2/databases/TRACEBENCH/schemas/MCPBENCH/mcp-servers/TAU2_MCP_GW"
+                TAU2_SNOWFLAKE_LOCATION="The support data is in the Snowflake view TRACEBENCH.MCPBENCH.GATEWAY_SPANS, which reads the Cortex AI Gateway trace table.")
+  fi
   case "$agent" in
     claude)
       echo '{"hasCompletedOnboarding": true, "theme": "dark", "autoUpdates": false, "autoUpdaterStatus": "disabled"}' > "$home/.claude.json"
@@ -194,6 +210,7 @@ case "${1:-}" in
   keygen) keygen ;;
   sql) shift; sql "${1:-}" ;;
   seed) seed ;;
+  ingest) ingest ;;
   run) shift; run "$@" ;;
   coco) shift; coco "$@" ;;
   *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;

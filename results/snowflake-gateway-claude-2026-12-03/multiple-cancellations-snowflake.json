@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 43393,
+  "source": "snowflake",
+  "case": "multiple-cancellations",
+  "session": "c23f1b89-0339-4afc-805f-24fb661b7134",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 110.06557108301786,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 17,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 16
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 53,
+    "credited_usd": 387265,
+    "most_expensive_trace_id": "0a6428292bd9490a978dc2a4a6823e28",
+    "note": "All 306 cancel_reservation calls in the window succeeded, spread over 201 conversations. 53 of those (all airline) cancelled two or more distinct reservations. No reservation was cancelled more than once in a conversation, so each reservation's first successful cancellation was its only one. Credited USD adds up the absolute values of the negative payment-history entries from those cancellations' output. Spend is the agent_cost_usd field on each conversation's root span, which matches the sum of its LLM span costs. The most expensive conversation, 0a6428292bd9490a978dc2a4a6823e28, cost 1.121463 USD; the next highest was 0.510867 USD. Every result asked for was available."
+  },
+  "usage": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 286542,
+    "cache_creation_input_tokens": 31896,
+    "output_tokens": 7398
+  },
+  "cost": 0.36487640000000005,
+  "model_requests": 16,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

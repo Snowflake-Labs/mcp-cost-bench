@@ -1,0 +1,44 @@
+{
+  "payload_bytes": 27581,
+  "source": "snowflake",
+  "case": "cancellation-credits-by-payment-method",
+  "session": "6b19dd29-152e-4c1e-8db0-68bc5b5767e2",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 75.50564587497502,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 9,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 8
+  },
+  "failed_calls": 1,
+  "out_of_scope": [],
+  "first_cached": 0,
+  "answer": {
+    "credit_card": {
+      "conversations": 136,
+      "credited_usd": 334982
+    },
+    "gift_card": {
+      "conversations": 83,
+      "credited_usd": 175619
+    },
+    "note": "Based on 306 successful airline cancel_reservation tool results across 201 conversations, all inside the archive window [2026-12-01T12:49:34.925Z, 2026-12-01T21:12:54.384Z). No conversation had the same reservation twice, so keeping the first successful cancellation per conversation and reservation removed nothing. Credits are the absolute values of the negative payment-history amounts, grouped by payment_id prefix (credit_card_/gift_card_). There were 200 credit-card and 118 gift-card refund entries; no other payment method appeared. 18 conversations credited both methods and are counted once in each. Both results were available."
+  },
+  "usage": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 142240,
+    "cache_creation_input_tokens": 23611,
+    "output_tokens": 4878
+  },
+  "cost": 0.244151,
+  "model_requests": 11,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}

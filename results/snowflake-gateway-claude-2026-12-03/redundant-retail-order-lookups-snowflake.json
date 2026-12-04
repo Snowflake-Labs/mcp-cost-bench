@@ -1,0 +1,39 @@
+{
+  "payload_bytes": 28121,
+  "source": "snowflake",
+  "case": "redundant-retail-order-lookups",
+  "session": "13bf45ba-b03b-45d0-8165-c7250f07363a",
+  "benchmark_run_id": "11b121e1-3211-42a6-8ad3-259c0885f9ad",
+  "seconds": 95.00959445798071,
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "code_mode": false,
+  "repl_count": 0,
+  "mcp_calls": 10,
+  "inner_calls": 0,
+  "mcp_calls_by_tool": {
+    "mcp__observability__get_sql_schema": 1,
+    "mcp__observability__query_sql": 9
+  },
+  "failed_calls": 0,
+  "out_of_scope": [],
+  "first_cached": 2868,
+  "answer": {
+    "conversations": 112,
+    "additional_lookups": 143,
+    "spend_usd": 31.509822,
+    "note": "A lookup is a get_order_details call by the support agent with status OK; repeats are grouped by full trace ID and order ID. Failed lookups (119, mostly 'Order not found') are excluded. No duplicate span records were found: all 280 lookups in the 137 repeated (conversation, order) pairs have distinct timestamps and message indexes. All spans fall inside the archive window. Spend is the sum of recorded cost_usd on the support agent's LLM spans in the 112 conversations; 112 of their 2,085 LLM spans have no recorded cost, so the figure covers recorded spend only."
+  },
+  "usage": {
+    "input_tokens": 24,
+    "cache_read_input_tokens": 160856,
+    "cache_creation_input_tokens": 20809,
+    "output_tokens": 5053
+  },
+  "cost": 0.2373722,
+  "model_requests": 12,
+  "timed_out": false,
+  "terminal_failure": null,
+  "passed": true
+}
