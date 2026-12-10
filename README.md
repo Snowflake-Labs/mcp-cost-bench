@@ -15,7 +15,7 @@ the harness, questions, answer key, scorer and pinned agent CLIs unchanged, so r
 score is **spend per correct answer**: tokens at fixed scorer rates (Claude Opus: $4 in, $0.20 cache read, $5 cache write,
 $20 out per million; GPT-6.2 Sol: $2, $0.10, $2.50, $10), token cost only for every platform. Backend costs (warehouse compute, storage, hosting) are not included for any platform, including Snowflake. For reference, the Small warehouse that served the Claude Code run metered 1.88 credits in that run's hour, with about 30 seconds of query execution; this is not part of the score.
 
-## Results (AI Gateway data, run 2026-12-03)
+## Results
 
 The 4,000 traces (133,062 spans) were sent to Cortex AI Gateway over OTLP and read through a view on `AGENT_TRACE_TABLE`. The same questions against a standard table (`./bench seed`, run 2026-12-02) cost $0.276 per correct answer for Claude Code and $0.087 for Codex, 7% to 10% lower; single runs, no variance measured. Both are in `results/`.
 
