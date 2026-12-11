@@ -48,20 +48,6 @@ not wall-clock time. [`docs/dashboard-snowflake.html`](docs/dashboard-snowflake.
 
 Full per-question runs, scorer output, isolation audits and every agent transcript are in [`results/`](results/).
 
-### Appendix: Cortex Code as the harness
-
-The same 20 questions with `cortex exec` (Cortex Code 1.2.35) as the agent:
-
-| Model | Correct | Per correct | Tokens | MCP calls | Median time |
-|---|---|---|---|---|---|
-| claude-opus-5-5 | 20/20 | $0.675 | 12.30M | 263 | 100 s |
-| openai-gpt-6.2-sol | 9/20 | $0.339 | 12.63M | 123 | 43 s |
-
-About 3x (Claude) and 6x (GPT) more tokens than the Claude Code and Codex runs. Cortex Code sends a larger fixed prompt
-every turn (a ~50K-token first-turn skills catalog, ~22K steady) and adds tools the benchmark doesn't use. Its answers
-come from the same two MCP tools; `skill` and `cortex_sense` are built in and can't be switched off, and any use is
-reported in `summary.json`. Side models (`claude-haiku-5-5`, a small Qwen) are listed separately and not in the spend.
-
 ## Run it
 
 Needs `git`, `uv`, `pnpm`, `node`/`npm`, `tmux`, `openssl`; macOS or Linux. A Snowflake account with
